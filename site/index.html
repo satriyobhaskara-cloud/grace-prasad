@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070504">
+<meta name="robots" content="noindex">
+<title>Grace Prasad is turning seventy</title>
+<meta name="description" content="Grace Prasad is turning seventy. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland.">
+<meta property="og:title" content="Grace Prasad is turning seventy">
+<meta property="og:description" content="Grace Prasad is turning seventy. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland.">
+<meta property="og:image" content="https://graceprasad.com/images/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/sacramento.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/glitter.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="glitter" aria-hidden="true"></canvas>
+<main id="main" class="page landing">
+<div class="mark"><img class="brush" src="/assets/brush.svg" alt="" aria-hidden="true"><h1><span>Grace</span><span>Prasad</span></h1><p class="turning">is turning seventy</p></div>
+<p class="caps">The Prasad kids invite you<br>to celebrate with us</p>
+<hr class="rule">
+<p class="caps gold">Sunday, 7 February 2027 at 6pm</p>
+<p class="spaced">731 Great South Road<br>Papatoetoe, Auckland</p>
+<ol class="countdown" id="countdown" aria-label="Time until the party" hidden>
+<li><b data-u="d">0</b><small>Days</small></li><li><b data-u="h">0</b><small>Hours</small></li><li><b data-u="m">0</b><small>Minutes</small></li>
+</ol>
+<a class="btn" href="/event/">Enter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+</main>
+<script>
+// 70.graceprasad.com opens straight onto the shared moments wall
+if (location.hostname.startsWith('70.')) location.replace('/moments/');
+(function(){
+  var party=Date.parse('2027-02-07T18:00:00+13:00'), box=document.getElementById('countdown');
+  function tick(){
+    var ms=party-Date.now(); if(ms<=0){box.hidden=true;return}
+    box.hidden=false;
+    var d=Math.floor(ms/864e5), h=Math.floor(ms/36e5)%24, m=Math.floor(ms/6e4)%60;
+    box.querySelector('[data-u=d]').textContent=d;
+    box.querySelector('[data-u=h]').textContent=h;
+    box.querySelector('[data-u=m]').textContent=m;
+  }
+  tick(); setInterval(tick,30000);
+})();
+</script>
+</body></html>
