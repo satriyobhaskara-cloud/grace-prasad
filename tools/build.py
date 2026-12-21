@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "6"  # bump to refresh cached CSS/JS
+V = "7"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -62,14 +62,15 @@ pages = {}
 # ---------------- Landing ----------------
 pages["index.html"] = head("") + f"""<main id="main" class="page landing">
 {mark()}
-<p class="caps">The Prasad Family invite you<br>to celebrate with us</p>
-<hr class="rule">
-<p class="caps gold">Sunday, 7 February 2027 at 6pm</p>
-<p class="spaced">731 Great South Road<br>Papatoetoe, Auckland</p>
+<p class="invite">The Prasad Family invite you<br>to celebrate with us</p>
+<a class="btn enter" href="/event/">Enter {ARROW_R}</a>
+<div class="info">
+<p class="info-date">Sunday, 7 February 2027<br>at 6pm</p>
+<p class="info-place">731 Great South Road<br>Papatoetoe, Auckland</p>
+</div>
 <ol class="countdown" id="countdown" aria-label="Time until the party" hidden>
 <li><b data-u="d">0</b><small>Days</small></li><li><b data-u="h">0</b><small>Hours</small></li><li><b data-u="m">0</b><small>Minutes</small></li>
 </ol>
-<a class="btn" href="/event/">Enter {ARROW_R}</a>
 </main>
 <script>
 // 70.graceprasad.com opens straight onto the shared moments wall
@@ -94,7 +95,7 @@ if (location.hostname.startsWith('70.')) location.replace('/moments/');
 pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page">
 {top("/", "Home")}
 {mark(small=True)}
-<div class="when"><p class="caps gold">Sunday, 7 February 2027 · 6pm</p><p class="spaced">731 Great South Road, Papatoetoe, Auckland</p></div>
+<div class="when info"><p class="info-date">Sunday, 7 February 2027 at 6pm</p><p class="info-place">731 Great South Road, Papatoetoe, Auckland</p></div>
 <ul class="tiles">
 <li class="tile-li" style="display:contents"><a class="tile feature" href="/rsvp/">{ic(I_RSVP)}<span><strong>RSVP</strong><small>Let us know if you can come</small></span></a></li>
 <li style="display:contents"><a class="tile" href="/programme/">{ic(I_BOOK)}<span><strong>Order of Proceedings</strong><small>Thanksgiving, family traditions, dinner &amp; dancing</small></span></a></li>

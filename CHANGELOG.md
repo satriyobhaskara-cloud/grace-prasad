@@ -8,3 +8,4 @@
 - 2026-12-21 – Built Grace's 70th birthday event site in site/ (invitation look; menu, RSVP, order of proceedings, details, Share Moments upload, Moments Wall for 70.graceprasad.com). Backend: Cloudflare Pages Functions + Google Apps Script (Sheet + Drive). Docs: admin/event-site.md, admin/backend-setup.md, content/event-programme.md. · Rio / Claude
 - 2026-12-21 – Hero title made clearer (Rio): bold sans "GRACE PRASAD" with "Celebrating the 70th Birthday of" instead of the script "is turning seventy"; page titles updated. · Rio / Claude
 - 2026-12-21 – Big "70th" is now the largest element in the hero; "the Prasad kids" → "The Prasad Family" everywhere (Rio). · Rio / Claude
+- 2026-12-21 – Home: ENTER moved right under the invitation line; date, venue and countdown bigger in a clear sans font (Rio). · Rio / Claude
