@@ -29,12 +29,12 @@
     const f = new FormData(form);
     return {
       name: (f.get('name') || '').trim(), phone: (f.get('phone') || '').trim(), email: (f.get('email') || '').trim(),
-      attending: f.get('attending') || '', adults: f.get('adults') || '', children: f.get('children') || '',
+      attending: f.get('attending') || '', count: f.get('count') || '1',
       guests: (f.get('guests') || '').trim(), diet: f.getAll('diet'), allergies: (f.get('allergies') || '').trim(),
       message: (f.get('message') || '').trim(), website: f.get('website') || ''
     };
   };
-  form.addEventListener('input', () => { try { localStorage.setItem(KEY + '-draft', JSON.stringify(data())); } catch {} });
+  form.addEventListener('input', () => { if (status.classList.contains('err')) { status.textContent = ''; status.className = 'status'; } try { localStorage.setItem(KEY + '-draft', JSON.stringify(data())); } catch {} });
 
   const fail = (msg, el) => {
     status.textContent = msg; status.className = 'status err';
@@ -48,7 +48,7 @@
     if (!d.phone && !d.email) return fail('Please add a mobile number or an email.', form.elements.phone);
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fail('Please check your email address.', form.elements.email);
     if (!d.attending) return fail('Please choose whether you can come.', form.querySelector('[name=attending]'));
-    if (d.attending === 'no') { d.adults = '0'; d.children = '0'; }
+    if (d.attending === 'no') d.count = '0';
 
     send.disabled = true; status.className = 'status'; status.textContent = 'Sending…';
     try {
