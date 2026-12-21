@@ -1,11 +1,17 @@
 # Tech setup – graceprasad.com
 
-Status: **TO CHECK** – nothing set up yet (2026-12-21).
+Status: **Domain registered** – DNS/hosting not set up yet (2026-12-21).
+
+## Domain facts (checked 2026-12-21 via public RDAP)
+- Registrar: Namecheap – held in **Rio's** Namecheap account
+- Registered: 2026-12-21 · Expires: 2027-12-21
+- Nameservers: dns1/dns2.registrar-servers.com (Namecheap default – not Cloudflare yet)
+- Status: clientTransferProhibited (normal registrar lock) · DNSSEC: off
 
 ## Proposed stack (same as KawanuaNZ, free)
 | Part | Service | Notes |
 |---|---|---|
-| Domain | Namecheap (or wherever it's registered) | Check owner + renewal date |
+| Domain | Namecheap (Rio's account) | Expires 2027-12-21 – turn on auto-renew |
 | DNS | Cloudflare (Free) | Point nameservers to Cloudflare |
 | Hosting | Cloudflare Pages | Upload zip of `site/` (same steps as KawanuaNZ) |
 | Email | Cloudflare Email Routing | e.g. hello@graceprasad.com → Grace's inbox |
@@ -13,16 +19,26 @@ Status: **TO CHECK** – nothing set up yet (2026-12-21).
 | Analytics | Cloudflare Web Analytics | No cookies |
 
 ## Domain checklist
-- [ ] Is graceprasad.com registered? By whom? (Grace should be the owner)
+- [x] Is graceprasad.com registered? Yes – by Rio at Namecheap, 2026-12-21 (later: decide if Grace should own it)
 - [ ] Registrar login stored safely (not in this folder)
-- [ ] Auto-renew on; renewal date: …
+- [ ] Auto-renew on; renewal date: 2027-12-21
 - [ ] Nameservers → Cloudflare
 - [ ] HTTPS active; www → root redirect
+
+## Connect steps (Namecheap → Cloudflare)
+1. Cloudflare (Rio's account, same one as tranzitgroup.net) → Add a domain → `graceprasad.com` → Free plan.
+2. Cloudflare shows two nameservers (e.g. `xxx.ns.cloudflare.com`). Copy them.
+3. Namecheap → Domain List → graceprasad.com → Nameservers → **Custom DNS** → paste both → save (green tick).
+4. Wait for Cloudflare's "domain is active" email (usually under an hour, can take up to 24h).
+5. Cloudflare → SSL/TLS → Full; Edge Certificates → Always Use HTTPS on.
+6. Workers & Pages → create Pages project (upload `site/`) → Custom domains → add `graceprasad.com` and `www.graceprasad.com`.
+7. Rules → Redirect www → root (or root → www, pick one).
+8. Email → Email Routing → enable → add `hello@graceprasad.com` → Grace's inbox (she must click the verify email).
 
 ## Accounts (no passwords here)
 | Account | Login email | Owner |
 |---|---|---|
-| Registrar | … | … |
+| Registrar (Namecheap) | Rio's login | Rio |
 | Cloudflare | … | … |
 
 ## Deploy steps (when site is ready)
