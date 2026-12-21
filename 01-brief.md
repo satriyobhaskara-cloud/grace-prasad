@@ -65,5 +65,5 @@ Status: **DRAFT – to confirm with Grace** · Created 2026-12-21
 3. Which languages?
 4. Any websites she likes the look of?
 5. What must NOT be on the site (private details, family, workplace)?
-6. Does she already own graceprasad.com? Who registered it, where?
+6. ~~Does she already own graceprasad.com?~~ **Answered 2026-12-21:** registered by Rio at Namecheap (see 04-tech-setup.md). Decide later whether to move it into Grace's own name/account.
 7. Does she want an email like hello@graceprasad.com?
