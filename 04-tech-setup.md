@@ -1,6 +1,16 @@
 # Tech setup – graceprasad.com
 
-Status: **DNS on Cloudflare** – hosting (Cloudflare Pages, decided 2026-12-21) and email not set up yet.
+Status: **DNS + hosting set up (2026-12-21)** – email not set up yet.
+
+## What's live (2026-12-21)
+- Cloudflare Pages project `grace-prasad`, connected to GitHub repo satriyobhaskara-cloud/grace-prasad
+  - Production branch `main`, no build command, output directory `site` → every push to main deploys automatically
+  - URLs: grace-prasad.pages.dev, graceprasad.com, www.graceprasad.com (custom domains added)
+- DNS: `@` and `www` CNAME → grace-prasad.pages.dev (proxied)
+- SSL/TLS: Always Use HTTPS on
+- Redirect rule: www.graceprasad.com → graceprasad.com (301)
+- Leftover Namecheap email-forwarding MX/TXT records (eforward*.registrar-servers.com) – replace when Email Routing is set up
+- Firebase project `graceprasad-com` exists but is not used (hosting = Cloudflare Pages)
 
 ## Domain facts (checked 2026-12-21 via public RDAP)
 - Registrar: Namecheap – held in **Rio's** Namecheap account
@@ -23,7 +33,7 @@ Status: **DNS on Cloudflare** – hosting (Cloudflare Pages, decided 2026-12-21)
 - [ ] Registrar login stored safely (not in this folder)
 - [x] Auto-renew on; renewal date: 2027-12-21
 - [x] Nameservers → Cloudflare (2026-12-21)
-- [ ] HTTPS active; www → root redirect
+- [x] HTTPS active; www → root redirect (2026-12-21)
 
 ## Connect steps (Namecheap → Cloudflare)
 1. Cloudflare (Rio's account, same one as tranzitgroup.net) → Add a domain → `graceprasad.com` → Free plan.
@@ -41,8 +51,7 @@ Status: **DNS on Cloudflare** – hosting (Cloudflare Pages, decided 2026-12-21)
 | Registrar (Namecheap) | Rio's login | Rio |
 | Cloudflare | … | … |
 
-## Deploy steps (when site is ready)
+## Deploy steps
 1. Edit files in `site/`.
-2. Zip the contents of `site/` (not the folder).
-3. Cloudflare → Workers & Pages → project → Create deployment → upload → Deploy.
-4. Add a line to CHANGELOG.md.
+2. Commit and push (or merge a PR) to `main` – Cloudflare Pages deploys automatically.
+3. Add a line to CHANGELOG.md.
