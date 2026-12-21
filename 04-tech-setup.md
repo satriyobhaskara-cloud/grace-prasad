@@ -1,11 +1,11 @@
 # Tech setup – graceprasad.com
 
-Status: **Domain registered** – DNS/hosting not set up yet (2026-12-21).
+Status: **DNS on Cloudflare** – hosting (Cloudflare Pages, decided 2026-12-21) and email not set up yet.
 
 ## Domain facts (checked 2026-12-21 via public RDAP)
 - Registrar: Namecheap – held in **Rio's** Namecheap account
 - Registered: 2026-12-21 · Expires: 2027-12-21
-- Nameservers: dns1/dns2.registrar-servers.com (Namecheap default – not Cloudflare yet)
+- Nameservers: razvan.ns.cloudflare.com, ximena.ns.cloudflare.com (switched 2026-12-21; registry confirmed same day). Cloudflare zone added in Rio's account (Free plan).
 - Status: clientTransferProhibited (normal registrar lock) · DNSSEC: off
 
 ## Proposed stack (same as KawanuaNZ, free)
@@ -21,8 +21,8 @@ Status: **Domain registered** – DNS/hosting not set up yet (2026-12-21).
 ## Domain checklist
 - [x] Is graceprasad.com registered? Yes – by Rio at Namecheap, 2026-12-21 (later: decide if Grace should own it)
 - [ ] Registrar login stored safely (not in this folder)
-- [ ] Auto-renew on; renewal date: 2027-12-21
-- [ ] Nameservers → Cloudflare
+- [x] Auto-renew on; renewal date: 2027-12-21
+- [x] Nameservers → Cloudflare (2026-12-21)
 - [ ] HTTPS active; www → root redirect
 
 ## Connect steps (Namecheap → Cloudflare)
