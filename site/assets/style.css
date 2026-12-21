@@ -75,15 +75,19 @@ img{max-width:100%;height:auto}
 .center{text-align:center}
 
 /* ---------- Landing ---------- */
-.landing{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:.4rem;padding-bottom:2rem}
-.landing .rule{margin:1rem auto}
-@media (max-height:760px){.landing .countdown{margin-top:.6rem}.landing .btn{margin-top:1rem!important}}
+.landing{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;padding-bottom:2rem;text-align:center}
 .landing .mark{margin-top:1rem}
-.landing .btn{margin:1.8rem auto 0}
-.countdown{display:flex;justify-content:center;gap:clamp(.6rem,3vw,1.6rem);margin:1.4rem 0 0;padding:0;list-style:none}
-.countdown li{text-align:center;min-width:3.6rem}
-.countdown b{display:block;font:500 clamp(1.8rem,7vw,2.6rem)/1 var(--serif)}
-.countdown small{font:400 .68rem/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.invite{margin:1.1rem 0 0;font:500 clamp(1.15rem,4.8vw,1.55rem)/1.4 var(--sans);letter-spacing:.04em;color:#fff}
+.landing .btn.enter{margin:1.3rem auto 0;min-height:3.6rem;padding:.9em 2.6em;font-size:1.05rem}
+.info{margin:1.6rem 0 0;padding:1.1rem 1.4rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:min(100%,30rem)}
+.info p{margin:0}
+.info-date{font:600 clamp(1.2rem,5.2vw,1.6rem)/1.35 var(--sans);color:var(--gold-hi)}
+.info-place{margin-top:.35rem!important;font:400 clamp(1.05rem,4.4vw,1.3rem)/1.45 var(--sans);color:#fff}
+.when.info{margin:1.2rem auto 1.6rem;text-align:center}
+.countdown{display:flex;justify-content:center;gap:clamp(.8rem,4vw,2rem);margin:1.4rem 0 0;padding:0;list-style:none}
+.countdown li{text-align:center;min-width:5.6rem;padding:.6rem .4rem;border-radius:14px;background:rgba(227,191,114,.08);border:1px solid var(--line)}
+.countdown b{display:block;font:600 clamp(2.2rem,9vw,3rem)/1.05 var(--sans);color:#fff;font-variant-numeric:tabular-nums}
+.countdown small{display:block;margin-top:.3rem;font:500 .85rem/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi)}
 
 /* ---------- Top bar on inner pages ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}
