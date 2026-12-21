@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
     action: 'rsvp', token: env.APPS_SCRIPT_TOKEN || '',
     name: clip(d.name, 120), phone: clip(d.phone, 40), email: clip(d.email, 160),
     attending: d.attending === 'yes' ? 'Yes' : d.attending === 'no' ? 'No' : '',
-    adults: clip(d.adults, 3), children: clip(d.children, 3), guests: clip(d.guests, 600),
+    count: Math.min(7, Math.max(0, parseInt(d.count, 10) || 0)), guests: clip(d.guests, 600),
     diet: (Array.isArray(d.diet) ? d.diet : []).map(x => clip(x, 30)).join(', '),
     allergies: clip(d.allergies, 300), message: clip(d.message, 1500),
     country: request.cf?.country || ''

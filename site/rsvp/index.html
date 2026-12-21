@@ -16,8 +16,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/sacramento.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=7">
-<script src="/assets/glitter.js?v=7" defer></script>
+<link rel="stylesheet" href="/assets/style.css?v=8">
+<script src="/assets/glitter.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,10 +40,9 @@
 <label class="choice"><input type="radio" name="attending" value="no"><span>Regretfully decline<small>Sending my love</small></span></label>
 </div></fieldset>
 <div class="when-yes" id="yes-part" hidden>
-<div class="row2">
-<div class="field"><label for="adults">Adults <span class="hint">(including you)</span></label><select id="adults" name="adults"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-<div class="field"><label for="children">Children <span class="hint">(under 12)</span></label><select id="children" name="children"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></div>
-</div>
+<fieldset><legend>How many of your family will attend? <span class="hint">(including you)</span></legend>
+<div class="count"><label class="choice"><input type="radio" name="count" value="1" checked><span>1</span></label><label class="choice"><input type="radio" name="count" value="2"><span>2</span></label><label class="choice"><input type="radio" name="count" value="3"><span>3</span></label><label class="choice"><input type="radio" name="count" value="4"><span>4</span></label><label class="choice"><input type="radio" name="count" value="5"><span>5</span></label><label class="choice"><input type="radio" name="count" value="6"><span>6</span></label><label class="choice"><input type="radio" name="count" value="7"><span>7</span></label></div>
+</fieldset>
 <div class="field" style="margin-top:1rem"><label for="guests">Names of everyone coming</label><textarea id="guests" name="guests" maxlength="600" placeholder="e.g. John Smith, Mary Smith, Ella (8)"></textarea></div>
 <fieldset style="margin-top:1rem"><legend>Dietary needs</legend>
 <div class="choices">
@@ -67,6 +66,6 @@
 <p style="margin-top:1.4rem"><a class="btn ghost" href="/event/">Back to menu</a></p>
 </section>
 </main>
-<script src="/assets/rsvp.js?v=7" defer></script>
+<script src="/assets/rsvp.js?v=8" defer></script>
 <footer>With love from The Prasad Family · <a href="/event/">Menu</a></footer>
 </body></html>

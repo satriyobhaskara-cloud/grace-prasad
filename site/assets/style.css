@@ -167,6 +167,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:.55rem}
 .choice span small{font:400 .8rem/1.2 var(--sans);color:var(--muted)}
 .choice input:checked+span{background:linear-gradient(120deg,rgba(227,191,114,.28),rgba(201,141,134,.25));border-color:var(--gold-hi);box-shadow:0 0 0 1px var(--gold-hi) inset}
 .choice input:focus-visible+span{outline:2px solid var(--gold-hi);outline-offset:3px}
+.count{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem}
+.count .choice span{min-height:3.4rem;font:600 1.35rem/1 var(--sans)}
 .row2{display:grid;gap:1rem}
 @media (min-width:34rem){.row2{grid-template-columns:1fr 1fr}}
 .when-yes[hidden]{display:none}

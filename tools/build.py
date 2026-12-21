@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "7"  # bump to refresh cached CSS/JS
+V = "8"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -238,10 +238,9 @@ pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 <label class="choice"><input type="radio" name="attending" value="no"><span>Regretfully decline<small>Sending my love</small></span></label>
 </div></fieldset>
 <div class="when-yes" id="yes-part" hidden>
-<div class="row2">
-<div class="field"><label for="adults">Adults <span class="hint">(including you)</span></label><select id="adults" name="adults">{''.join(f'<option>{i}</option>' for i in range(1,11))}</select></div>
-<div class="field"><label for="children">Children <span class="hint">(under 12)</span></label><select id="children" name="children">{''.join(f'<option>{i}</option>' for i in range(0,11))}</select></div>
-</div>
+<fieldset><legend>How many of your family will attend? <span class="hint">(including you)</span></legend>
+<div class="count">{''.join(f'<label class="choice"><input type="radio" name="count" value="{i}"{" checked" if i==1 else ""}><span>{i}</span></label>' for i in range(1,8))}</div>
+</fieldset>
 <div class="field" style="margin-top:1rem"><label for="guests">Names of everyone coming</label><textarea id="guests" name="guests" maxlength="600" placeholder="e.g. John Smith, Mary Smith, Ella (8)"></textarea></div>
 <fieldset style="margin-top:1rem"><legend>Dietary needs</legend>
 <div class="choices">

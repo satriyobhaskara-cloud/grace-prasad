@@ -12,7 +12,7 @@
  * (e.g. into its "Hidden" subfolder).
  */
 
-const HEADERS = ['Received', 'Name', 'Attending', 'Adults', 'Children', 'Guest names', 'Dietary', 'Allergies / other',
+const HEADERS = ['Received', 'Name', 'Attending', 'Number attending', 'Guest names', 'Dietary', 'Allergies / other',
   'Mobile', 'Email', 'Message for Grace', 'Country'];
 
 function props_() { return PropertiesService.getScriptProperties(); }
@@ -27,15 +27,13 @@ function setup() {
     sh.setFrozenRows(1);
     sh.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold').setBackground('#f3e2b8');
     const sum = ss.insertSheet('Summary');
-    sum.getRange('A1:B6').setValues([
+    sum.getRange('A1:B4').setValues([
       ['Replies', '=COUNTA(RSVPs!B2:B)'],
       ['Coming (replies)', '=COUNTIF(RSVPs!C2:C,"Yes")'],
       ['Not coming', '=COUNTIF(RSVPs!C2:C,"No")'],
-      ['Adults coming', '=SUMIF(RSVPs!C2:C,"Yes",RSVPs!D2:D)'],
-      ['Children coming', '=SUMIF(RSVPs!C2:C,"Yes",RSVPs!E2:E)'],
-      ['Total guests', '=B4+B5']
+      ['Total people coming', '=SUMIF(RSVPs!C2:C,"Yes",RSVPs!D2:D)']
     ]);
-    sum.getRange('A1:A6').setFontWeight('bold');
+    sum.getRange('A1:A4').setFontWeight('bold');
     p.setProperty('SHEET_ID', ss.getId());
   }
   if (!p.getProperty('FOLDER_ID')) {
@@ -81,7 +79,7 @@ function rsvp_(d) {
   lock.waitLock(20000);
   try {
     const sh = SpreadsheetApp.openById(props_().getProperty('SHEET_ID')).getSheetByName('RSVPs');
-    sh.appendRow([new Date(), safe_(d.name), safe_(d.attending), Number(d.adults) || 0, Number(d.children) || 0,
+    sh.appendRow([new Date(), safe_(d.name), safe_(d.attending), Number(d.count) || 0,
       safe_(d.guests), safe_(d.diet), safe_(d.allergies), safe_(d.phone), safe_(d.email), safe_(d.message), safe_(d.country)]);
     return out_({ ok: true });
   } finally {
