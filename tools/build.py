@@ -4,10 +4,10 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "4"  # bump to refresh cached CSS/JS
+V = "5"  # bump to refresh cached CSS/JS
 
-def head(title, desc="Grace Prasad is turning seventy. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
-    full = f"{title} · Grace Prasad 70" if title else "Grace Prasad is turning seventy"
+def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
+    full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -17,7 +17,7 @@ def head(title, desc="Grace Prasad is turning seventy. Sunday 7 February 2027, 6
 <meta name="robots" content="noindex">
 <title>{full}</title>
 <meta name="description" content="{desc}">
-<meta property="og:title" content="Grace Prasad is turning seventy">
+<meta property="og:title" content="Celebrating the 70th Birthday of Grace Prasad">
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="https://graceprasad.com/images/og-image.jpg">
 <meta property="og:type" content="website">
@@ -46,7 +46,7 @@ FOOT = """<footer>With love from the Prasad kids · <a href="/event/">Menu</a></
 
 def mark(small=False):
     cls = "mark small" if small else "mark"
-    return f"""<div class="{cls}"><img class="brush" src="/assets/brush.svg" alt="" aria-hidden="true"><h1><span>Grace</span><span>Prasad</span></h1><p class="turning">is turning seventy</p></div>"""
+    return f"""<div class="{cls}"><img class="brush" src="/assets/brush.svg" alt="" aria-hidden="true"><h1><span class="kicker">Celebrating the<br><b>70<sup>th</sup> Birthday</b> of</span><span class="name">Grace</span><span class="name">Prasad</span></h1></div>"""
 
 def ic(path):
     return f'<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg></span>'
