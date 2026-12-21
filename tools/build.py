@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "5"  # bump to refresh cached CSS/JS
+V = "6"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -40,13 +40,13 @@ ARROW_R = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 def top(back="/event/", label="Menu"):
     return f"""<nav class="top" aria-label="Page"><a href="{back}">{ARROW_L} {label}</a><a class="home-mark" href="/" aria-label="Home">Grace 70</a></nav>"""
 
-FOOT = """<footer>With love from the Prasad kids · <a href="/event/">Menu</a></footer>
+FOOT = """<footer>With love from The Prasad Family · <a href="/event/">Menu</a></footer>
 </body></html>
 """
 
 def mark(small=False):
     cls = "mark small" if small else "mark"
-    return f"""<div class="{cls}"><img class="brush" src="/assets/brush.svg" alt="" aria-hidden="true"><h1><span class="kicker">Celebrating the<br><b>70<sup>th</sup> Birthday</b> of</span><span class="name">Grace</span><span class="name">Prasad</span></h1></div>"""
+    return f"""<div class="{cls}"><img class="brush" src="/assets/brush.svg" alt="" aria-hidden="true"><h1><span class="kicker">Celebrating the</span><span class="seventy" aria-hidden="true">70<sup>th</sup></span><span class="sr">70th</span><span class="kicker">Birthday of</span><span class="name">Grace Prasad</span></h1></div>"""
 
 def ic(path):
     return f'<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{path}"/></svg></span>'
@@ -62,7 +62,7 @@ pages = {}
 # ---------------- Landing ----------------
 pages["index.html"] = head("") + f"""<main id="main" class="page landing">
 {mark()}
-<p class="caps">The Prasad kids invite you<br>to celebrate with us</p>
+<p class="caps">The Prasad Family invite you<br>to celebrate with us</p>
 <hr class="rule">
 <p class="caps gold">Sunday, 7 February 2027 at 6pm</p>
 <p class="spaced">731 Great South Road<br>Papatoetoe, Auckland</p>
@@ -141,7 +141,7 @@ pages["programme/index.html"] = head("Order of Proceedings") + f"""<main id="mai
 <section class="card" aria-labelledby="p3">
 <div class="part"><span class="num">Part three</span><h2 id="p3" class="gold">Family Traditions</h2><p>Where Indonesia and India meet</p></div>
 <ol class="timeline">
-{row("18:50","19:00","Words from the Prasad kids","A welcome and thank-you from Grace and Bob's children.")}
+{row("18:50","19:00","Words from the Prasad Family","A welcome and thank-you from Grace and Bob's family.")}
 {row("19:00","19:05","Garlanding of Grace &amp; Bob","Children and grandchildren honour Grace and Bob with flower garlands.","Indian tradition")}
 {row("19:05","19:15","Cutting of the tumpeng","Grace cuts the top of the golden rice cone and offers the first portion to Bob, then to the family, as a sign of thanks and respect.","Indonesian tradition")}
 {row("19:15","19:20","Grace before the meal","")}
@@ -200,7 +200,7 @@ pages["details/index.html"] = head("Event Details") + f"""<main id="main" class=
 <dl class="facts">
 <div><dt>When</dt><dd>Sunday, 7 February 2027<br>6pm (please arrive from 5.30pm)</dd></div>
 <div><dt>Where</dt><dd>731 Great South Road<br>Papatoetoe, Auckland</dd></div>
-<div><dt>Hosted by</dt><dd>The Prasad kids</dd></div>
+<div><dt>Hosted by</dt><dd>The Prasad Family</dd></div>
 <div><dt>Dress code</dt><dd>Glitz &amp; glam. Come dressed to impress!</dd></div>
 </dl>
 <iframe class="map" title="Map: 731 Great South Road, Papatoetoe, Auckland" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=731+Great+South+Road,+Papatoetoe,+Auckland&amp;output=embed"></iframe>
@@ -212,7 +212,7 @@ pages["details/index.html"] = head("Event Details") + f"""<main id="main" class=
 </section>
 <section class="card center">
 <h2>Your invitation</h2>
-<img class="invite-img" src="/images/invitation.jpg" width="864" height="1200" alt="Invitation: Grace Prasad is turning seventy. The Prasad kids invite you to celebrate with us. Sunday, February 7th at 6pm, 731 Great South Road, Papatoetoe, Auckland. Come dressed to impress with glitz and glam." loading="lazy">
+<img class="invite-img" src="/images/invitation.jpg" width="864" height="1200" alt="Invitation: Grace Prasad is turning seventy. The Prasad Family invite you to celebrate with us. Sunday, February 7th at 6pm, 731 Great South Road, Papatoetoe, Auckland. Come dressed to impress with glitz and glam." loading="lazy">
 <p style="margin-top:1.4rem"><a class="btn" href="/rsvp/">RSVP now</a></p>
 </section>
 </main>
