@@ -2,6 +2,11 @@
 
 One Google Apps Script web app does both. Uses Rio's Google account (or the family's). Free.
 
+**Status (2026-12-22): done.** Project "Grace 70 backend" in Rio's Google account (satriyobhaskara@gmail.com), deployed as web app v1.
+- RSVPs Sheet: https://docs.google.com/spreadsheets/d/1iKuYx7SDzNZhxxBMi21VLYRPnyZpRzSTYH4YxJnKf2Y
+- Moments folder: https://drive.google.com/drive/folders/1wqsJltMbHtkG26SJcrn-oXXBsOVg9xNU
+- The /exec URL is stored only in Cloudflare (Production variable APPS_SCRIPT_URL), not in this public repo, so nobody can post to the script directly. Copy it from Apps Script → Deploy → Manage deployments if needed.
+
 1. Go to https://script.google.com → **New project** → name it `Grace 70 backend`.
 2. Delete the sample code, paste everything from `apps-script/Code.gs`, Save.
 3. In the toolbar choose function **setup** → **Run** → allow access (Advanced → Go to project → Allow).

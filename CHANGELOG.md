@@ -10,3 +10,4 @@
 - 2026-12-21 – Big "70th" is now the largest element in the hero; "the Prasad kids" → "The Prasad Family" everywhere (Rio). · Rio / Claude
 - 2026-12-21 – Home: ENTER moved right under the invitation line; date, venue and countdown bigger in a clear sans font (Rio). · Rio / Claude
 - 2026-12-21 – RSVP asks "How many of your family will attend?" with buttons 1–7 (replaces adults/children); Sheet column "Number attending" (Rio). · Rio / Claude
+- 2026-12-22 – Backend live: Apps Script "Grace 70 backend" authorised, setup() run (Sheet "Grace 70 – RSVPs" + Drive folder "Grace 70 – Moments"), deployed as web app (Anyone), URL set as Cloudflare Production variable APPS_SCRIPT_URL (kept out of this public repo). · Rio / Claude
