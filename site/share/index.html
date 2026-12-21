@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070504">
+<meta name="robots" content="noindex">
+<title>Share Moments · Grace Prasad 70</title>
+<meta name="description" content="Grace Prasad is turning seventy. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland.">
+<meta property="og:title" content="Grace Prasad is turning seventy">
+<meta property="og:description" content="Grace Prasad is turning seventy. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland.">
+<meta property="og:image" content="https://graceprasad.com/images/og-image.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/sacramento.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=4">
+<script src="/assets/glitter.js?v=4" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="glitter" aria-hidden="true"></canvas>
+<main id="main" class="page">
+<nav class="top" aria-label="Page"><a href="/event/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg> Menu</a><a class="home-mark" href="/" aria-label="Home">Grace 70</a></nav>
+<header class="center"><p class="spaced">Share moments</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Capture the Glitz</h1>
+<p class="lede">Upload your photos and videos from the night. They will appear on the Moments Wall for everyone to enjoy.</p></header>
+<section class="card">
+<div class="field"><label for="guest">Your name <span class="hint">(shown with your photos)</span></label><input id="guest" type="text" autocomplete="name" maxlength="80"></div>
+<label class="upload" id="drop" style="margin-top:1.2rem">
+<span class="btn" style="width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M6 9l6-6 6 6M3 15v5h18v-5"/></svg><span id="pick-label">Add photos &amp; videos</span></span>
+<input type="file" id="files" multiple accept="image/*,video/*" class="hp">
+</label>
+<p class="hint center" style="margin-top:.8rem">Up to 10 files at a time · max 30 MB each. On a computer you can drag files here.</p>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<progress id="meter" value="0" max="100" hidden style="width:100%;accent-color:#e3bf72"></progress>
+<ul id="queue" class="queue"></ul>
+<p class="center"><button type="button" class="btn ghost" id="retry" hidden>Try again</button></p>
+<p class="hint center">Please share only photos and videos you are happy for other guests to see.</p>
+</section>
+<p class="center"><a class="btn ghost" href="/moments/">See the Moments Wall</a></p>
+</main>
+<script src="/assets/share.js?v=4" defer></script>
+<footer>With love from the Prasad kids · <a href="/event/">Menu</a></footer>
+</body></html>

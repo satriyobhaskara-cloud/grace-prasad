@@ -3,6 +3,9 @@
 Personal website project for **Grace Prasad**. Started 2026-12-21 by Rio.
 This folder (Documents/Grace Prasad) holds everything for the site. Grace is also the KawanuaNZ Penasehat / Advisor, but this is a separate project: keep its files here.
 
+## Right now: Grace's 70th birthday site
+The site is currently the event site for Grace's 70th (Sun 7 Feb 2027). How it works, editing, deploy and the night-of checklist: **admin/event-site.md**. Backend setup: **admin/backend-setup.md**.
+
 ## Read in this order
 1. **01-brief.md** – what the site is for, who it's for, goals
 2. **02-sitemap-and-content.md** – pages and what goes on each

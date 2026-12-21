@@ -2,6 +2,8 @@
 
 Status: **DRAFT – to confirm with Grace** · Created 2026-12-21
 
+> **Update 2026-12-21 (Rio):** for now graceprasad.com is the event site for Grace's 70th birthday (Sun 7 Feb 2027, ~150 guests, English only, invitation look). See admin/event-site.md. The personal-profile plan below is for later.
+
 ## 1. Owner & contacts
 - Site owner: Grace Prasad
 - Built / managed by: Rio
