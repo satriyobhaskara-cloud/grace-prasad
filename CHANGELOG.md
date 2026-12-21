@@ -6,3 +6,4 @@
 - 2026-12-21 – graceprasad.com added to Cloudflare; Namecheap nameservers switched to razvan/ximena.ns.cloudflare.com. Hosting decision: Cloudflare Pages. · Rio / Claude
 - 2026-12-21 – Cloudflare Pages project grace-prasad linked to GitHub (main → site/); graceprasad.com + www attached; Always Use HTTPS on; www → root redirect. · Rio / Claude
 - 2026-12-21 – Built Grace's 70th birthday event site in site/ (invitation look; menu, RSVP, order of proceedings, details, Share Moments upload, Moments Wall for 70.graceprasad.com). Backend: Cloudflare Pages Functions + Google Apps Script (Sheet + Drive). Docs: admin/event-site.md, admin/backend-setup.md, content/event-programme.md. · Rio / Claude
+- 2026-12-21 – Hero title made clearer (Rio): bold sans "GRACE PRASAD" with "Celebrating the 70th Birthday of" instead of the script "is turning seventy"; page titles updated. · Rio / Claude
