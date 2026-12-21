@@ -2,6 +2,8 @@
 
 Status: **DRAFT – to confirm with Grace** · Created 2026-12-21
 
+> **Update 2026-12-21 (Rio):** for now graceprasad.com is the event site for Grace's 70th birthday (Sun 7 Feb 2027, ~150 guests, English only, invitation look). See admin/event-site.md. The personal-profile plan below is for later.
+
 ## 1. Owner & contacts
 - Site owner: Grace Prasad
 - Built / managed by: Rio
@@ -65,5 +67,5 @@ Status: **DRAFT – to confirm with Grace** · Created 2026-12-21
 3. Which languages?
 4. Any websites she likes the look of?
 5. What must NOT be on the site (private details, family, workplace)?
-6. Does she already own graceprasad.com? Who registered it, where?
+6. ~~Does she already own graceprasad.com?~~ **Answered 2026-12-21:** registered by Rio at Namecheap (see 04-tech-setup.md). Decide later whether to move it into Grace's own name/account.
 7. Does she want an email like hello@graceprasad.com?
