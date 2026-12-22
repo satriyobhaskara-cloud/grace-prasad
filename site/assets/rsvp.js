@@ -7,8 +7,8 @@
   const KEY = 'grace70-rsvp';
 
   const showYes = () => {
-    const yes = form.elements.attending.value === 'yes';
-    yesPart.hidden = !yes;
+    // Family count etc. show from the start; hidden only once someone declines.
+    yesPart.hidden = form.elements.attending.value === 'no';
   };
   form.addEventListener('change', e => { if (e.target.name === 'attending') showYes(); });
 
@@ -48,7 +48,7 @@
     if (!d.phone && !d.email) return fail('Please add a mobile number or an email.', form.elements.phone);
     if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return fail('Please check your email address.', form.elements.email);
     if (!d.attending) return fail('Please choose whether you can come.', form.querySelector('[name=attending]'));
-    if (d.attending === 'no') d.count = '0';
+    if (d.attending === 'no') { d.count = '0'; d.guests = ''; d.diet = []; d.allergies = ''; }
 
     send.disabled = true; status.className = 'status'; status.textContent = 'Sending…';
     try {

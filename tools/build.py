@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "9"  # bump to refresh cached CSS/JS
+V = "10"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -239,7 +239,7 @@ pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 <label class="choice"><input type="radio" name="attending" value="yes" required><span>Joyfully accept<small>I'll be there</small></span></label>
 <label class="choice"><input type="radio" name="attending" value="no"><span>Regretfully decline<small>Sending my love</small></span></label>
 </div></fieldset>
-<div class="when-yes" id="yes-part" hidden>
+<div class="when-yes" id="yes-part">
 <fieldset><legend>How many of your family will attend? <span class="hint">(including you)</span></legend>
 <div class="count">{''.join(f'<label class="choice"><input type="radio" name="count" value="{i}"{" checked" if i==1 else ""}><span>{i}</span></label>' for i in range(1,8))}</div>
 </fieldset>
