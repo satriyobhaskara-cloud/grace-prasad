@@ -65,6 +65,7 @@ function doPost(e) {
 
 function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'list') return list_();
+  if (e && e.parameter && e.parameter.action === 'stats') return stats_();
   return out_({ ok: true });
 }
 
@@ -81,6 +82,7 @@ function rsvp_(d) {
     const sh = SpreadsheetApp.openById(props_().getProperty('SHEET_ID')).getSheetByName('RSVPs');
     sh.appendRow([new Date(), safe_(d.name), safe_(d.attending), Number(d.count) || 0,
       safe_(d.guests), safe_(d.diet), safe_(d.allergies), safe_(d.phone), safe_(d.email), safe_(d.message), safe_(d.country)]);
+    CacheService.getScriptCache().remove('stats');
     return out_({ ok: true });
   } finally {
     lock.releaseLock();
@@ -123,5 +125,26 @@ function list_() {
   items.sort(function (a, b) { return b.t - a.t; });
   const body = JSON.stringify({ ok: true, items: items.slice(0, 500) });
   if (body.length < 90000) cache.put('list', body, 30);
+  return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Totals only (no names or contact details): shown live on the site.
+function stats_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('stats');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
+  const sh = SpreadsheetApp.openById(props_().getProperty('SHEET_ID')).getSheetByName('RSVPs');
+  const n = sh.getLastRow() - 1;
+  let replies = 0, coming = 0, notComing = 0, people = 0;
+  if (n > 0) {
+    sh.getRange(2, 2, n, 3).getValues().forEach(function (r) {
+      if (!String(r[0]).trim()) return;
+      replies++;
+      if (r[1] === 'Yes') { coming++; people += Number(r[2]) || 1; }
+      else if (r[1] === 'No') notComing++;
+    });
+  }
+  const body = JSON.stringify({ ok: true, stats: { replies: replies, coming: coming, notComing: notComing, people: people } });
+  cache.put('stats', body, 30);
   return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
 }

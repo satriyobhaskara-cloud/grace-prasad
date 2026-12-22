@@ -41,3 +41,6 @@ Until the backend URL is set, the RSVP form shows "Sorry, that did not send" and
 - [ ] QR code on tables → https://graceprasad.com/share/ (make posters like the Natal ones)
 - [ ] MC has the order of proceedings (`/programme/`, print button = browser print)
 - [ ] Someone watches the Drive folder for anything to hide
+
+## Live RSVP total (added 2026-12-22)
+The RSVP page and the RSVP tile on the menu show "N people are coming so far" (sum of "Number attending" for Yes replies). It comes from /api/stats → Apps Script `stats_()` (totals only) and refreshes every 30 seconds. Delete a test or duplicate row in the Sheet and the number follows within a minute.

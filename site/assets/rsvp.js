@@ -70,6 +70,7 @@
       : `Thank you, ${first}. We'll miss you, and we'll pass your love on to Grace.`;
     document.getElementById('rsvp-card').hidden = true;
     const t = document.getElementById('thanks'); t.hidden = false; t.focus();
+    document.dispatchEvent(new Event('rsvp:sent'));
     scrollTo({ top: 0, behavior: 'smooth' });
   }
 })();
