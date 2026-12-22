@@ -222,3 +222,10 @@ dialog#viewer::backdrop{background:rgba(0,0,0,.85)}
 body.showing #viewer button{opacity:0;transition:opacity .3s}
 body.showing #viewer:hover button{opacity:1}
 body.showing #stage figcaption{font-size:2.6rem}
+/* live RSVP total */
+.tally{text-align:center;margin:.4rem auto 0;font:500 1.15rem/1.4 var(--sans);color:var(--soft)}
+.tally b{font-weight:700;font-size:1.6rem;color:var(--gold)}
+.tally span{display:block;font-size:1rem;opacity:.85}
+.tile .tally-sm{display:block;margin-top:.25rem;color:var(--gold);font-weight:600}
+.tile .tally-sm b{font-weight:700}
+.tile .tally-sm span{display:none}

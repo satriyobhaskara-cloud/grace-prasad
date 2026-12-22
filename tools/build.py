@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "8"  # bump to refresh cached CSS/JS
+V = "9"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -97,13 +97,14 @@ pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page">
 {mark(small=True)}
 <div class="when info"><p class="info-date">Sunday, 7 February 2027 at 6pm</p><p class="info-place">731 Great South Road, Papatoetoe, Auckland</p></div>
 <ul class="tiles">
-<li class="tile-li" style="display:contents"><a class="tile feature" href="/rsvp/">{ic(I_RSVP)}<span><strong>RSVP</strong><small>Let us know if you can come</small></span></a></li>
+<li class="tile-li" style="display:contents"><a class="tile feature" href="/rsvp/">{ic(I_RSVP)}<span><strong>RSVP</strong><small>Let us know if you can come</small><small class="tally-sm" data-stats hidden></small></span></a></li>
 <li style="display:contents"><a class="tile" href="/programme/">{ic(I_BOOK)}<span><strong>Order of Proceedings</strong><small>Thanksgiving, family traditions, dinner &amp; dancing</small></span></a></li>
 <li style="display:contents"><a class="tile" href="/details/">{ic(I_PIN)}<span><strong>Event Details</strong><small>Venue, map, dress code &amp; gifts</small></span></a></li>
 <li style="display:contents"><a class="tile" href="/share/">{ic(I_CAM)}<span><strong>Share Moments</strong><small>Upload your photos &amp; videos</small></span></a></li>
 <li style="display:contents"><a class="tile" href="/moments/">{ic(I_STAR)}<span><strong>Moments Wall</strong><small>See everyone's photos</small></span></a></li>
 </ul>
 </main>
+<script src="/assets/stats.js?v={V}" defer></script>
 """ + FOOT
 
 # ---------------- Programme ----------------
@@ -223,7 +224,8 @@ pages["details/index.html"] = head("Event Details") + f"""<main id="main" class=
 pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 {top()}
 <header class="center"><p class="spaced">Kindly reply</p><h1 class="script gold" style="font-size:clamp(4rem,16vw,5.6rem);margin:.1rem 0;font-weight:400;line-height:1">RSVP</h1>
-<p class="lede">Please let us know if you can join us, so we can plan seating and food for everyone.</p></header>
+<p class="lede">Please let us know if you can join us, so we can plan seating and food for everyone.</p>
+<p class="tally" data-stats hidden aria-live="polite"></p></header>
 <section class="card" id="rsvp-card">
 <form id="rsvp" novalidate>
 <div class="field"><label for="name">Your full name</label><input id="name" name="name" type="text" autocomplete="name" required maxlength="120"></div>
@@ -265,6 +267,7 @@ pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 </section>
 </main>
 <script src="/assets/rsvp.js?v={V}" defer></script>
+<script src="/assets/stats.js?v={V}" defer></script>
 """ + FOOT
 
 # ---------------- Share moments ----------------
