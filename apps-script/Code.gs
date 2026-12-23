@@ -8,7 +8,9 @@
  *   3. Put the /exec URL in Cloudflare Pages as APPS_SCRIPT_URL (or in functions/_backend.js).
  * Optional: Project settings → Script properties → TOKEN = a long random string,
  *           and the same value as APPS_SCRIPT_TOKEN in Cloudflare (blocks direct calls).
- * To hide a photo from the wall: move it out of the "Grace 70 – Moments" folder
+ * Admin dashboard (admin.graceprasad.com): run setupAdmin() once, then copy ADMIN_TOKEN from Script properties
+ *           into the ADMIN_TOKEN secret in Cloudflare. Without it, admin calls are refused.
+ * To hide a photo from the wall: use the dashboard, or move it out of the "Grace 70 – Moments" folder
  * (e.g. into its "Hidden" subfolder).
  */
 
@@ -60,6 +62,12 @@ function doPost(e) {
   if (!authorised_(d)) return out_({ ok: false, status: 'error' });
   if (d.action === 'rsvp') return rsvp_(d);
   if (d.action === 'upload') return upload_(d);
+  if (/^admin_/.test(d.action || '')) {
+    if (!isAdmin_(d)) return out_({ ok: false, status: 'denied' });
+    if (d.action === 'admin_data') return adminData_();
+    if (d.action === 'admin_hide') return adminHide_(d);
+    if (d.action === 'admin_thumb') return adminThumb_(d);
+  }
   return out_({ ok: false, status: 'error' });
 }
 
@@ -147,4 +155,89 @@ function stats_() {
   const body = JSON.stringify({ ok: true, stats: { replies: replies, coming: coming, notComing: notComing, people: people } });
   cache.put('stats', body, 30);
   return ContentService.createTextOutput(body).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ---------- Admin dashboard (admin.graceprasad.com) ---------- */
+
+// Run once: makes a long random ADMIN_TOKEN and keeps it in Script properties. It is never logged.
+// Copy it from Project settings → Script properties into the Cloudflare secret ADMIN_TOKEN.
+function setupAdmin() {
+  if (!props_().getProperty('ADMIN_TOKEN'))
+    props_().setProperty('ADMIN_TOKEN', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
+  Logger.log('ADMIN_TOKEN is ready in Project settings → Script properties.');
+}
+
+// Refuses everyone until ADMIN_TOKEN is set.
+function isAdmin_(d) {
+  const t = props_().getProperty('ADMIN_TOKEN');
+  return !!t && t.length >= 32 && d.adminToken === t;
+}
+
+function hiddenFolder_() {
+  const f = DriveApp.getFolderById(props_().getProperty('FOLDER_ID'));
+  const it = f.getFoldersByName('Hidden');
+  return it.hasNext() ? it.next() : f.createFolder('Hidden');
+}
+
+function moments_(folder, hidden) {
+  const items = [], it = folder.getFiles();
+  while (it.hasNext()) {
+    const f = it.next(), type = f.getMimeType();
+    if (!/^(image|video)\//.test(type)) continue;
+    items.push({ id: f.getId(), video: type.indexOf('video/') === 0, guest: f.getDescription() || '', t: f.getDateCreated().getTime(), hidden: hidden });
+  }
+  return items;
+}
+
+function adminData_() {
+  const p = props_();
+  const sh = SpreadsheetApp.openById(p.getProperty('SHEET_ID')).getSheetByName('RSVPs');
+  const n = sh.getLastRow() - 1;
+  const rsvps = (n > 0 ? sh.getRange(2, 1, n, HEADERS.length).getValues() : [])
+    .filter(function (r) { return String(r[1]).trim(); })
+    .map(function (r) {
+      const s = function (i) { return String(r[i] == null ? '' : r[i]).trim(); };
+      return { t: r[0] instanceof Date ? r[0].getTime() : 0, name: s(1), attending: s(2), count: Number(r[3]) || 0,
+        guests: s(4), diet: s(5), allergies: s(6), phone: s(7), email: s(8), message: s(9) };
+    });
+  const folder = DriveApp.getFolderById(p.getProperty('FOLDER_ID'));
+  const moments = moments_(folder, false).concat(moments_(hiddenFolder_(), true)).sort(function (a, b) { return b.t - a.t; });
+  return out_({ ok: true, rsvps: rsvps, moments: moments,
+    sheet: 'https://docs.google.com/spreadsheets/d/' + p.getProperty('SHEET_ID'),
+    folder: 'https://drive.google.com/drive/folders/' + p.getProperty('FOLDER_ID') });
+}
+
+// Only files inside the Moments folder (or its Hidden subfolder) can be touched from the dashboard.
+function moment_(id) {
+  const file = DriveApp.getFileById(id), ok = [props_().getProperty('FOLDER_ID'), hiddenFolder_().getId()];
+  const parents = file.getParents();
+  while (parents.hasNext()) if (ok.indexOf(parents.next().getId()) > -1) return file;
+  throw new Error('not a moment');
+}
+
+// Hiding moves the file to "Hidden" and closes its public link; showing it again does the reverse. Nothing is deleted.
+function adminHide_(d) {
+  try {
+    const file = moment_(d.id);
+    if (d.hidden) {
+      file.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.EDIT);
+      file.moveTo(hiddenFolder_());
+    } else {
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      file.moveTo(DriveApp.getFolderById(props_().getProperty('FOLDER_ID')));
+    }
+    CacheService.getScriptCache().remove('list');
+    return out_({ ok: true });
+  } catch (err) {
+    return out_({ ok: false, status: 'error' });
+  }
+}
+
+function adminThumb_(d) {
+  try {
+    const b = moment_(d.id).getThumbnail();
+    return b ? out_({ ok: true, type: b.getContentType(), data: Utilities.base64Encode(b.getBytes()) }) : out_({ ok: false, status: 'none' });
+  } catch (err) {
+    return out_({ ok: false, status: 'error' });
+  }
 }

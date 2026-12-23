@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070504">
+<meta name="robots" content="noindex,nofollow">
+<title>Grace 70 – guest dashboard</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/admin/admin.css?v=1">
+<script src="/admin/admin.js?v=1" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#overview">Grace 70</a>
+  <nav aria-label="Sections">
+    <a href="#overview"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/></svg>Overview</a>
+    <a href="#guests"><svg viewBox="0 0 24 24"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm-6 9c0-3.5 2.6-6 6-6s6 2.5 6 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.6c1.9.9 3 2.9 3 5.4"/></svg>Guests</a>
+    <a href="#photos"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l4.5-4.5 4 4 2.5-2.5 5 5M15.5 9.5h.01"/></svg>Photos</a>
+    <a href="#wishes"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"/></svg>Wishes</a>
+  </nav>
+  <div class="account"><span id="me"></span><a href="/cdn-cgi/access/logout">Sign out</a></div>
+</header>
+
+<main id="main">
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <section id="s-overview" aria-label="Overview">
+    <div class="room">
+      <div class="room-text">
+        <h1><b id="people">–</b> <span id="people-label">people are coming</span></h1>
+        <p id="room-note"></p>
+        <dl class="facts">
+          <div><dt>Replies</dt><dd id="f-replies">–</dd></div>
+          <div><dt>Said yes</dt><dd id="f-yes">–</dd></div>
+          <div><dt>Said no</dt><dd id="f-no">–</dd></div>
+          <div><dt>Days to go</dt><dd id="f-days">–</dd></div>
+        </dl>
+      </div>
+      <div class="tables" id="tables" role="img" aria-label=""></div>
+    </div>
+    <div class="cols">
+      <div>
+        <h2>Food for the kitchen</h2>
+        <ul class="food" id="food"></ul>
+        <h3>Allergies and other needs</h3>
+        <ul class="plain" id="allergies"></ul>
+      </div>
+      <div>
+        <h2>Latest replies</h2>
+        <ul class="plain" id="latest"></ul>
+        <a class="more" href="#guests">See all guests</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="s-guests" aria-label="Guests" hidden>
+    <div class="bar">
+      <h1>Guests</h1>
+      <div class="actions"><button type="button" id="csv">Download list</button><button type="button" id="print">Print</button><a id="sheet" target="_blank" rel="noopener">Open the Sheet</a></div>
+    </div>
+    <div class="tools">
+      <input type="search" id="q" placeholder="Search a name, phone or email" aria-label="Search guests">
+      <div class="chips" id="chips" role="group" aria-label="Show"></div>
+    </div>
+    <p class="count" id="shown" aria-live="polite"></p>
+    <ul class="guests" id="list"></ul>
+  </section>
+
+  <section id="s-photos" aria-label="Photos" hidden>
+    <div class="bar">
+      <h1>Photos</h1>
+      <div class="actions"><a href="https://graceprasad.com/moments/" target="_blank" rel="noopener">See the wall</a><a id="folder" target="_blank" rel="noopener">Open the Drive folder</a></div>
+    </div>
+    <p class="hint">Hide takes a photo off the Moments Wall within about a minute. Nothing is deleted, so you can always show it again.</p>
+    <div class="chips" id="pchips" role="group" aria-label="Show"></div>
+    <ul class="photos" id="grid"></ul>
+  </section>
+
+  <section id="s-wishes" aria-label="Wishes" hidden>
+    <div class="bar"><h1>Wishes for Grace</h1></div>
+    <div class="wishes" id="wall"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
+<dialog id="viewer" aria-label="Photo"><div id="stage"></div><button type="button" id="close" aria-label="Close">Close</button></dialog>
+<noscript>This dashboard needs JavaScript.</noscript>
+</body></html>
