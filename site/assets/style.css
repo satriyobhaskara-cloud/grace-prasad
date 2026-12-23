@@ -229,3 +229,19 @@ body.showing #stage figcaption{font-size:2.6rem}
 .tile .tally-sm{display:block;margin-top:.25rem;color:var(--gold);font-weight:600}
 .tile .tally-sm b{font-weight:700}
 .tile .tally-sm span{display:none}
+/* 2026-12-23 polish: easier reading, quick jumps, calendar */
+.facts dd{font:400 1.12rem/1.5 var(--sans);color:#fff}
+.timeline span{font:400 .98rem/1.55 var(--sans);color:var(--soft)}
+.part p{font-size:1.05rem}
+.queue:empty{display:none}
+.jump{position:sticky;top:.5rem;z-index:5;display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;margin:1.2rem auto .4rem;padding:.4rem;width:fit-content;max-width:100%;border-radius:99px;background:rgba(10,7,4,.82);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.jump a{font:500 .78rem/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi);text-decoration:none;padding:.55em .8em;border-radius:99px;min-height:2rem;display:inline-flex;align-items:center}
+.jump a:hover,.jump a:focus-visible{background:rgba(227,191,114,.15)}
+@media (max-width:26rem){.jump{gap:0;padding:.3rem}.jump a{font-size:.72rem;letter-spacing:.06em;padding:.55em .6em}}
+section[aria-labelledby]{scroll-margin-top:4.5rem}
+.cal{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1rem}
+.cal .btn{flex:1 1 12rem;max-width:18rem;padding-inline:1.2em}
+.next-links{margin-top:1.4rem;font:400 .95rem/1.6 var(--sans);color:var(--muted)}
+.next-links a{color:var(--gold-hi)}
+p:has(> #retry[hidden]){display:none}
+#status:empty{min-height:0}
