@@ -240,7 +240,7 @@ body.showing #stage figcaption{font-size:2.6rem}
 @media (max-width:26rem){.jump{gap:0;padding:.3rem}.jump a{font-size:.72rem;letter-spacing:.06em;padding:.55em .6em}}
 section[aria-labelledby]{scroll-margin-top:4.5rem}
 .cal{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1rem}
-.cal .btn{flex:1 1 12rem;max-width:18rem;padding-inline:1.2em}
+.cal .btn{flex:1 1 12rem;max-width:18rem;padding-inline:1em;white-space:nowrap;letter-spacing:.12em;font-size:.86rem}
 .next-links{margin-top:1.4rem;font:400 .95rem/1.6 var(--sans);color:var(--muted)}
 .next-links a{color:var(--gold-hi)}
 p:has(> #retry[hidden]){display:none}
