@@ -16,9 +16,10 @@ Add or remove a person: Cloudflare → Zero Trust → Access controls → Applic
 ## How it is protected
 1. Cloudflare Access stands in front of admin.graceprasad.com.
 2. Our own code checks the signed Access token again on every address (`functions/_access.js`), so graceprasad.com/admin/, *.pages.dev and /api/admin/* give nothing away. If a setting is missing, everyone is refused.
-3. The Apps Script only answers admin calls that carry `ADMIN_TOKEN`.
+3. The code that talks to Google refuses again if no signed-in email was found.
+4. The Apps Script only answers admin calls that carry `ADMIN_TOKEN`.
 
-No guest details and no secrets are in this public repo.
+The empty page design is public anyway (it is in this repo); guest details come only from /api/admin/*. No guest details and no secrets are in this public repo.
 
 ## Settings (once)
 | Where | Name | Value |
