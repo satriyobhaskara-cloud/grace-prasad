@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//graceprasad.com//Grace 70//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:grace70-20270207@graceprasad.com
+DTSTAMP:20261223T000000Z
+DTSTART:20270207T050000Z
+DTEND:20270207T090000Z
+SUMMARY:Grace Prasad's 70th Birthday
+LOCATION:731 Great South Road\, Papatoetoe\, Auckland
+DESCRIPTION:Celebrating the 70th Birthday of Grace Prasad. Please arrive from 5.30pm. Dress code: glitz & glam. https://graceprasad.com
+URL:https://graceprasad.com
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Grace's 70th birthday is tomorrow at 6pm
+END:VALARM
+END:VEVENT
+END:VCALENDAR

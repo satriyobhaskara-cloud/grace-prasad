@@ -9,3 +9,7 @@
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+/grace70.ics
+  Content-Type: text/calendar; charset=utf-8
+  Content-Disposition: attachment; filename="grace-prasad-70th.ics"

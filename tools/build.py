@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "10"  # bump to refresh cached CSS/JS
+V = "12"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -95,7 +95,7 @@ if (location.hostname.startsWith('70.')) location.replace('/moments/');
 pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page">
 {top("/", "Home")}
 {mark(small=True)}
-<div class="when info"><p class="info-date">Sunday, 7 February 2027 at 6pm</p><p class="info-place">731 Great South Road, Papatoetoe, Auckland</p></div>
+<div class="when info"><p class="info-date">Sunday, 7 February 2027<br>at 6pm</p><p class="info-place">731 Great South Road<br>Papatoetoe, Auckland</p></div>
 <ul class="tiles">
 <li class="tile-li" style="display:contents"><a class="tile feature" href="/rsvp/">{ic(I_RSVP)}<span><strong>RSVP</strong><small>Let us know if you can come</small><small class="tally-sm" data-stats hidden></small></span></a></li>
 <li style="display:contents"><a class="tile" href="/programme/">{ic(I_BOOK)}<span><strong>Order of Proceedings</strong><small>Thanksgiving, family traditions, dinner &amp; dancing</small></span></a></li>
@@ -119,6 +119,7 @@ pages["programme/index.html"] = head("Order of Proceedings") + f"""<main id="mai
 <header class="center"><p class="spaced">Order of Proceedings</p>
 <h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Seventy Years of Grace</h1>
 <p class="lede">An evening of thanksgiving, family and celebration, in the way of our Christian Indonesian and Indian family.</p></header>
+<nav class="jump" aria-label="Parts of the evening"><a href="#p1">Welcome</a><a href="#p2">Service</a><a href="#p3">Family</a><a href="#p4">Dinner</a><a href="#p5">Party</a></nav>
 <p class="now" id="now" role="status"></p>
 <blockquote class="verse">“They will still bear fruit in old age, they will stay fresh and green.”<cite>Psalm 92:14</cite></blockquote>
 
@@ -206,7 +207,7 @@ pages["details/index.html"] = head("Event Details") + f"""<main id="main" class=
 <div><dt>Dress code</dt><dd>Glitz &amp; glam. Come dressed to impress!</dd></div>
 </dl>
 <iframe class="map" title="Map: 731 Great South Road, Papatoetoe, Auckland" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=731+Great+South+Road,+Papatoetoe,+Auckland&amp;output=embed"></iframe>
-<p class="center" style="margin-top:1rem"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=731+Great+South+Road,+Papatoetoe,+Auckland" target="_blank" rel="noopener">Get directions</a></p>
+<div class="cal"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=731+Great+South+Road,+Papatoetoe,+Auckland" target="_blank" rel="noopener">Get directions</a><a class="btn" href="/grace70.ics" download>Add to calendar</a><a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grace%20Prasad%E2%80%99s%2070th%20Birthday&amp;dates=20270207T050000Z/20270207T090000Z&amp;location=731%20Great%20South%20Road%2C%20Papatoetoe%2C%20Auckland&amp;details=Glitz%20%26%20glam.%20Please%20arrive%20from%205.30pm.%20https%3A%2F%2Fgraceprasad.com" target="_blank" rel="noopener">Google Calendar</a></div>
 </section>
 <section class="card">
 <h2>Gifts</h2>
@@ -263,7 +264,8 @@ pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 <section class="card thanks" id="thanks" hidden tabindex="-1">
 <h2 class="gold">Thank you!</h2>
 <p id="thanks-text"></p>
-<p style="margin-top:1.4rem"><a class="btn ghost" href="/event/">Back to menu</a></p>
+<div class="cal"><a class="btn" href="/grace70.ics" download>Add to calendar</a><a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grace%20Prasad%E2%80%99s%2070th%20Birthday&amp;dates=20270207T050000Z/20270207T090000Z&amp;location=731%20Great%20South%20Road%2C%20Papatoetoe%2C%20Auckland&amp;details=Glitz%20%26%20glam.%20Please%20arrive%20from%205.30pm.%20https%3A%2F%2Fgraceprasad.com" target="_blank" rel="noopener">Google Calendar</a></div>
+<p class="next-links"><a href="/programme/">Order of Proceedings</a> · <a href="/details/">Event details</a> · <a href="/event/">Menu</a></p>
 </section>
 </main>
 <script src="/assets/rsvp.js?v={V}" defer></script>
