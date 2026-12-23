@@ -93,6 +93,11 @@ if (process.argv[2] === 'serve') {
       for (const f of ['', 'index.html', 'admin.js', 'admin.css']) check(`${host}/admin/${f}, ${why}`, (await get(`https://${host}/admin/${f}`, tok)).status, 404);
     }
   for (const tok of Object.values(bad)) check('admin home', (await get('https://admin.graceprasad.com/', tok)).status, 403);
+  // Handlers called without the login check in front of them still refuse
+  const bare = { env, data: {} }, u = 'https://admin.graceprasad.com/api/admin/moment';
+  check('bare data', (await data.onRequestGet({ ...bare, request: new Request(u) })).status, 502);
+  check('bare thumb', (await moment.onRequestGet({ ...bare, request: new Request(u + '?id=fakephoto-0005') })).status, 404);
+  check('bare hide', (await moment.onRequestPost({ ...bare, request: new Request(u, { method: 'POST', body: '{"id":"fakephoto-0001","hidden":true}' }) })).status, 502);
   check('nothing reached the script', scriptCalls, 0);
   for (const miss of ['ACCESS_TEAM', 'ACCESS_AUD']) check('unset ' + miss, (await get('https://admin.graceprasad.com/api/admin/data', ok, {}, { ...env, [miss]: undefined })).status, 401);
   check('unset ADMIN_TOKEN', (await get('https://admin.graceprasad.com/api/admin/data', ok, {}, { ...env, ADMIN_TOKEN: undefined })).status, 502);
