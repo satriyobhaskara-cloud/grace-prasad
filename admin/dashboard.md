@@ -25,8 +25,8 @@ No guest details and no secrets are in this public repo.
 |---|---|---|
 | Cloudflare Pages → grace-prasad → Variables, Production | `ACCESS_TEAM` | `<team>.cloudflareaccess.com` |
 | same | `ACCESS_AUD` | the AUD tag of the Access application |
-| same, as a **secret** | `ADMIN_TOKEN` | long random text |
-| Apps Script → Project settings → Script properties | `ADMIN_TOKEN` | the same text |
+| same, as a **secret** | `ADMIN_TOKEN` | copied from the Script property below |
+| Apps Script → Project settings → Script properties | `ADMIN_TOKEN` | made by running `setupAdmin` once in Apps Script |
 
 Then deploy `apps-script/Code.gs` as a new version (see backend-setup.md), and redeploy Pages so it picks up the variables.
 

@@ -8,8 +8,8 @@
  *   3. Put the /exec URL in Cloudflare Pages as APPS_SCRIPT_URL (or in functions/_backend.js).
  * Optional: Project settings → Script properties → TOKEN = a long random string,
  *           and the same value as APPS_SCRIPT_TOKEN in Cloudflare (blocks direct calls).
- * Admin dashboard (admin.graceprasad.com): Script properties → ADMIN_TOKEN = a long random string,
- *           and the same value as the ADMIN_TOKEN secret in Cloudflare. Without it, admin calls are refused.
+ * Admin dashboard (admin.graceprasad.com): run setupAdmin() once, then copy ADMIN_TOKEN from Script properties
+ *           into the ADMIN_TOKEN secret in Cloudflare. Without it, admin calls are refused.
  * To hide a photo from the wall: use the dashboard, or move it out of the "Grace 70 – Moments" folder
  * (e.g. into its "Hidden" subfolder).
  */
@@ -158,6 +158,14 @@ function stats_() {
 }
 
 /* ---------- Admin dashboard (admin.graceprasad.com) ---------- */
+
+// Run once: makes a long random ADMIN_TOKEN and keeps it in Script properties. It is never logged.
+// Copy it from Project settings → Script properties into the Cloudflare secret ADMIN_TOKEN.
+function setupAdmin() {
+  if (!props_().getProperty('ADMIN_TOKEN'))
+    props_().setProperty('ADMIN_TOKEN', (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, ''));
+  Logger.log('ADMIN_TOKEN is ready in Project settings → Script properties.');
+}
 
 // Refuses everyone until ADMIN_TOKEN is set.
 function isAdmin_(d) {
