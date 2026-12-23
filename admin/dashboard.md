@@ -1,0 +1,36 @@
+# Private dashboard – admin.graceprasad.com
+
+Guest numbers, the RSVP list, food needs, photos (Hide / Show) and birthday wishes, for the hosts only.
+
+## Who can open it
+Sign-in is **Cloudflare Access**: type your email, get a code by email, enter it. Only emails on the allow list get a code that works.
+Add or remove a person: Cloudflare → Zero Trust → Access controls → Applications → **Grace 70 dashboard** → policy → Emails.
+
+## Using it
+- **Overview**: people coming (each gold dot is one person, out of 150), replies, days to go, food needs, latest replies.
+- **Guests**: search, filter, tap a name for phone / email / message. *Download list* gives a spreadsheet file, *Print* prints the list. To correct or delete a reply, use *Open the Sheet*.
+- **Photos**: *Hide* moves the file to the Drive "Hidden" folder and closes its public link; it leaves the Moments Wall within about a minute. *Show* reverses it. Nothing is deleted.
+- **Possible doubles** appears under Guests when two replies share a phone or email.
+- "Up to N people" for food counts everyone in the families that ticked it, because the form asks per family.
+
+## How it is protected
+1. Cloudflare Access stands in front of admin.graceprasad.com.
+2. Our own code checks the signed Access token again on every address (`functions/_access.js`), so graceprasad.com/admin/, *.pages.dev and /api/admin/* give nothing away. If a setting is missing, everyone is refused.
+3. The Apps Script only answers admin calls that carry `ADMIN_TOKEN`.
+
+No guest details and no secrets are in this public repo.
+
+## Settings (once)
+| Where | Name | Value |
+|---|---|---|
+| Cloudflare Pages → grace-prasad → Variables, Production | `ACCESS_TEAM` | `<team>.cloudflareaccess.com` |
+| same | `ACCESS_AUD` | the AUD tag of the Access application |
+| same, as a **secret** | `ADMIN_TOKEN` | long random text |
+| Apps Script → Project settings → Script properties | `ADMIN_TOKEN` | the same text |
+
+Then deploy `apps-script/Code.gs` as a new version (see backend-setup.md), and redeploy Pages so it picks up the variables.
+
+## Code and tests
+`site/admin/` (page), `functions/admin/`, `functions/api/admin/`, `functions/index.js`, end of `apps-script/Code.gs`.
+`node tools/test-admin.mjs` checks the login wall; `node tools/test-admin.mjs serve` shows the dashboard with made-up guests on http://localhost:8788.
+Changed admin.css or admin.js? Bump `?v=` in `site/admin/index.html`.
