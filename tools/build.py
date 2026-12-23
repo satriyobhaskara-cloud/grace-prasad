@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "11"  # bump to refresh cached CSS/JS
+V = "12"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -207,7 +207,7 @@ pages["details/index.html"] = head("Event Details") + f"""<main id="main" class=
 <div><dt>Dress code</dt><dd>Glitz &amp; glam. Come dressed to impress!</dd></div>
 </dl>
 <iframe class="map" title="Map: 731 Great South Road, Papatoetoe, Auckland" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=731+Great+South+Road,+Papatoetoe,+Auckland&amp;output=embed"></iframe>
-<div class="cal"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=731+Great+South+Road,+Papatoetoe,+Auckland" target="_blank" rel="noopener">Get directions</a><a class="btn" href="/grace70.ics" download>Add to my calendar</a><a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grace%20Prasad%E2%80%99s%2070th%20Birthday&amp;dates=20270207T050000Z/20270207T090000Z&amp;location=731%20Great%20South%20Road%2C%20Papatoetoe%2C%20Auckland&amp;details=Glitz%20%26%20glam.%20Please%20arrive%20from%205.30pm.%20https%3A%2F%2Fgraceprasad.com" target="_blank" rel="noopener">Google Calendar</a></div>
+<div class="cal"><a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=731+Great+South+Road,+Papatoetoe,+Auckland" target="_blank" rel="noopener">Get directions</a><a class="btn" href="/grace70.ics" download>Add to calendar</a><a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grace%20Prasad%E2%80%99s%2070th%20Birthday&amp;dates=20270207T050000Z/20270207T090000Z&amp;location=731%20Great%20South%20Road%2C%20Papatoetoe%2C%20Auckland&amp;details=Glitz%20%26%20glam.%20Please%20arrive%20from%205.30pm.%20https%3A%2F%2Fgraceprasad.com" target="_blank" rel="noopener">Google Calendar</a></div>
 </section>
 <section class="card">
 <h2>Gifts</h2>
@@ -264,7 +264,7 @@ pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 <section class="card thanks" id="thanks" hidden tabindex="-1">
 <h2 class="gold">Thank you!</h2>
 <p id="thanks-text"></p>
-<div class="cal"><a class="btn" href="/grace70.ics" download>Add to my calendar</a><a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grace%20Prasad%E2%80%99s%2070th%20Birthday&amp;dates=20270207T050000Z/20270207T090000Z&amp;location=731%20Great%20South%20Road%2C%20Papatoetoe%2C%20Auckland&amp;details=Glitz%20%26%20glam.%20Please%20arrive%20from%205.30pm.%20https%3A%2F%2Fgraceprasad.com" target="_blank" rel="noopener">Google Calendar</a></div>
+<div class="cal"><a class="btn" href="/grace70.ics" download>Add to calendar</a><a class="btn ghost" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Grace%20Prasad%E2%80%99s%2070th%20Birthday&amp;dates=20270207T050000Z/20270207T090000Z&amp;location=731%20Great%20South%20Road%2C%20Papatoetoe%2C%20Auckland&amp;details=Glitz%20%26%20glam.%20Please%20arrive%20from%205.30pm.%20https%3A%2F%2Fgraceprasad.com" target="_blank" rel="noopener">Google Calendar</a></div>
 <p class="next-links"><a href="/programme/">Order of Proceedings</a> · <a href="/details/">Event details</a> · <a href="/event/">Menu</a></p>
 </section>
 </main>
