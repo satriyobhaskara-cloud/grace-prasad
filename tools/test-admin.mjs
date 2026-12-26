@@ -1,6 +1,6 @@
 // Tests the admin login wall and shows the dashboard with made-up guests.
 //   node tools/test-admin.mjs          run the checks
-//   node tools/test-admin.mjs serve    dashboard on http://localhost:8788 with fake data (no login, nothing real)
+//   node tools/test-admin.mjs serve    dashboard on http://localhost:8788 with fake data (no login, nothing real); /?signedout shows the sign-in page
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname } from 'node:path';
@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 
 const root = new URL('../', import.meta.url);
 const fn = p => import(new URL('functions/' + p, root));
-const [home, adminMw, apiMw, data, moment] = await Promise.all(['index.js', 'admin/_middleware.js', 'api/admin/_middleware.js', 'api/admin/data.js', 'api/admin/moment.js'].map(fn));
+const [home, adminMw, apiMw, data, moment, enter, enterGoogle] = await Promise.all(['index.js', 'admin/_middleware.js', 'api/admin/_middleware.js', 'api/admin/data.js', 'api/admin/moment.js', 'enter/index.js', 'enter/google.js'].map(fn));
 
 const TEAM = 'test-team.cloudflareaccess.com', AUD = 'a'.repeat(64), SECRET = 's'.repeat(40);
 const algo = { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]) };
@@ -51,7 +51,7 @@ globalThis.fetch = async (u, o) => {
 const env = { ACCESS_TEAM: TEAM, ACCESS_AUD: AUD, APPS_SCRIPT_URL: 'https://script.test/exec', ADMIN_TOKEN: SECRET };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
 async function asset(url) {
-  let p = new URL(url).pathname; if (p.endsWith('/')) p += 'index.html';
+  let p = new URL(url).pathname; if (p.endsWith('/')) p += 'index.html'; else if (!extname(p)) p += '.html';
   try { return new Response(await readFile(new URL('site' + p, root)), { headers: { 'Content-Type': TYPES[extname(p)] || 'application/octet-stream' } }); }
   catch { return new Response('Not found', { status: 404 }); }
 }
@@ -67,13 +67,15 @@ async function route(request, e = env) {
     const h = m && (request.method === 'POST' ? m.onRequestPost : m.onRequestGet);
     return h ? h(ctx()) : new Response('', { status: 404 });
   }));
+  if (p === '/enter') return enter.onRequestGet();
+  if (p === '/enter/google') return enterGoogle.onRequestGet();
   return page();
 }
 
 if (process.argv[2] === 'serve') {
   http.createServer(async (q, s) => {
     const chunks = []; for await (const c of q) chunks.push(c);
-    const res = await route(new Request('http://admin.localhost:8788' + q.url, { method: q.method, headers: { ...q.headers, 'Cf-Access-Jwt-Assertion': await token() }, body: chunks.length ? Buffer.concat(chunks) : undefined }));
+    const res = await route(new Request('http://admin.localhost:8788' + q.url, { method: q.method, headers: { ...q.headers, 'Cf-Access-Jwt-Assertion': q.url === '/?signedout' ? '' : await token() }, body: chunks.length ? Buffer.concat(chunks) : undefined }));
     s.writeHead(res.status, Object.fromEntries(res.headers)); s.end(Buffer.from(await res.arrayBuffer()));
   }).listen(8788, '127.0.0.1', () => console.log('http://localhost:8788'));
 } else {
@@ -90,9 +92,19 @@ if (process.argv[2] === 'serve') {
       check(`${host} data, ${why}`, (await get(`https://${host}/api/admin/data`, tok)).status, 401);
       check(`${host} thumb, ${why}`, (await get(`https://${host}/api/admin/moment?id=fakephoto-0005`, tok)).status, 401);
       check(`${host} hide, ${why}`, (await get(`https://${host}/api/admin/moment`, tok, { method: 'POST', headers: { 'X-Dashboard': '1' }, body: '{"id":"fakephoto-0001","hidden":true}' })).status, 401);
-      for (const f of ['', 'index.html', 'admin.js', 'admin.css']) check(`${host}/admin/${f}, ${why}`, (await get(`https://${host}/admin/${f}`, tok)).status, 404);
+      for (const f of ['', 'index.html', 'admin.js', 'admin.css', 'login', 'login.html']) check(`${host}/admin/${f}, ${why}`, (await get(`https://${host}/admin/${f}`, tok)).status, 404);
     }
-  for (const tok of Object.values(bad)) check('admin home', (await get('https://admin.graceprasad.com/', tok)).status, 403);
+  for (const tok of Object.values(bad)) for (const how of [tok && { 'Cf-Access-Jwt-Assertion': tok }, { Cookie: 'a=b; CF_Authorization=' + tok }]) {
+    const text = await (await get('https://admin.graceprasad.com/', '', { headers: how || {} })).text();
+    check('sign-in page instead of dashboard', [/Sign in with Google/.test(text), /guest dashboard/.test(text)].join(), 'true,false');
+  }
+  // The cookie only opens the empty page on "/". Guest details still need the token that the login itself adds.
+  const cookie = { headers: { Cookie: 'CF_Authorization=' + ok } };
+  check('dashboard with cookie', /guest dashboard/.test(await (await get('https://admin.graceprasad.com/', '', cookie)).text()), true);
+  check('cookie alone, data', (await get('https://admin.graceprasad.com/api/admin/data', '', cookie)).status, 401);
+  check('cookie alone, public address', (await get('https://graceprasad.com/api/admin/data', '', cookie)).status, 401);
+  check('enter', (await get('https://admin.graceprasad.com/enter')).headers.get('Location'), '/');
+  check('enter google', (await get('https://admin.graceprasad.com/enter/google')).headers.get('Location'), '/enter');
   // Handlers called without the login check in front of them still refuse
   const bare = { env, data: {} }, u = 'https://admin.graceprasad.com/api/admin/moment';
   check('bare data', (await data.onRequestGet({ ...bare, request: new Request(u) })).status, 502);

@@ -32,15 +32,15 @@
   function notice(text, retry) {
     $('notice').hidden = !text;
     $('notice').replaceChildren(text || '');
-    if (retry) $('notice').append(' ', el('a', { href: '/', textContent: 'Reload the page' }));
+    if (retry) $('notice').append(' ', el('a', { href: text === 'You have been signed out.' ? '/enter' : '/', textContent: text === 'You have been signed out.' ? 'Sign in again' : 'Reload the page' }));
   }
 
   let latestLoad = 0;
   async function load() {
     const mine = ++latestLoad;
     try {
-      const r = await fetch('/api/admin/data', { cache: 'no-store' });
-      if (r.status === 401) return notice('You have been signed out.', true);
+      const r = await fetch('/api/admin/data', { cache: 'no-store', redirect: 'manual' });
+      if (r.status === 401 || r.type === 'opaqueredirect') return notice('You have been signed out.', true);
       const j = await r.json();
       if (!j.ok) throw 0;
       if (mine !== latestLoad || busy.size) return; // a newer load or a hide is in progress
