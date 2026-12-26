@@ -1,0 +1,45 @@
+/* Sign-in page of admin.graceprasad.com. Everything here is public. */
+@font-face{font-family:"Sacramento";src:url(/assets/fonts/sacramento.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Jost";src:url(/assets/fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--night:#070504;--ink:#fffaf2;--soft:#d3c4b0;--gold-hi:#fbe7a8;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;color:var(--ink);font:400 1.125rem/1.5 "Jost","Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(60rem 44rem at 74% 46%,#43261b 0%,#1d100b 52%,transparent 78%) no-repeat,var(--night)}
+h1,p{margin:0}
+a{color:var(--gold-hi);text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:90rem;margin:0 auto;padding:max(1rem,env(safe-area-inset-top)) clamp(1.25rem,4vw,3.5rem) .5rem}
+.brand{font:400 2.5rem/1.2 "Sacramento",cursive;color:var(--gold-hi)}
+.clock{display:flex;align-items:center;gap:.5rem;font-size:1rem;color:var(--soft)}
+.clock b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.clock svg{width:1.1rem;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+main{flex:1;display:grid;align-items:center;width:100%;max-width:90rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3.5rem) max(1.5rem,env(safe-area-inset-bottom))}
+h1{font-size:clamp(2.9rem,13vw,4rem);line-height:1.02;font-weight:700;letter-spacing:-.025em}
+h1 span{display:block;color:transparent;background:linear-gradient(100deg,#e3bf72,var(--gold-hi) 45%,#e3bf72);-webkit-background-clip:text;background-clip:text;padding-bottom:.1em}
+.lead{color:var(--soft);max-width:27rem;margin-top:.6rem;text-wrap:balance}
+.google{display:flex;align-items:center;justify-content:center;gap:.8rem;width:min(100%,22rem);min-height:3.6rem;margin-top:1.6rem;border-radius:99px;background:#fff;color:#1f1f1f;font-weight:500;text-decoration:none;box-shadow:0 0 0 1px #fbe7a866,0 14px 44px #e3bf7238;transition:box-shadow .2s}
+.google:hover{box-shadow:0 0 0 3px #e3bf72,0 14px 50px #e3bf7255}
+.google svg{width:1.4rem;height:1.4rem}
+.other{width:min(100%,22rem);text-align:center;margin-top:.5rem}
+.other a{display:inline-block;padding:.55rem 0}
+.note{color:var(--soft);font-size:1rem;margin-top:.8rem}
+.party{display:block;width:100%;height:auto}
+@media(max-width:699px),(max-width:899px) and (orientation:portrait){
+  main{align-content:center;gap:.5rem}
+  .party{order:-1;width:auto;max-width:100%;height:min(40dvh,24rem);margin:0 auto;-webkit-mask:linear-gradient(#000 88%,transparent);mask:linear-gradient(#000 88%,transparent)}
+  .other,.note{text-align:center}.words{width:min(100%,24rem);margin:0 auto;text-align:center}.google,.other{width:100%}
+}
+@media(min-width:900px),(min-width:700px) and (orientation:landscape){
+  main{grid-template-columns:minmax(21rem,5fr) 7fr;gap:clamp(1rem,3vw,3rem)}
+  h1{font-size:clamp(3.4rem,5.6vw,5.4rem)}h1 span{white-space:nowrap}
+  .words{position:relative;z-index:1}
+  .party{max-height:calc(100dvh - 6.5rem);object-fit:contain;-webkit-mask:linear-gradient(#000 90%,transparent);mask:linear-gradient(#000 90%,transparent)}
+}
+@media(max-height:480px) and (min-width:700px){
+  h1{font-size:2.7rem}.google{margin-top:.9rem;min-height:3rem}.other{margin-top:0}.other a{padding:.3rem 0}.note{margin-top:.1rem}header{padding-top:.3rem;padding-bottom:0}.brand{font-size:2rem}.party{max-height:calc(100dvh - 4rem)}
+}
+@media(max-height:700px) and (max-width:699px){
+  .party{height:32dvh}.google{margin-top:1rem}.note{margin-top:.2rem}h1{font-size:2.6rem}
+}

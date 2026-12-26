@@ -20,10 +20,13 @@ async function keyFor(team, kid) {
 }
 
 // Returns the signed-in person's email, or null.
-export async function signedIn(request, env) {
+// On "/" the login itself does not run in front (that address shows the sign-in page), so there the same signed
+// token is read from the cookie. It gets the very same checks.
+export async function signedIn(request, env, fromCookie = false) {
   try {
     const team = env.ACCESS_TEAM, aud = env.ACCESS_AUD;
-    const token = request.headers.get('Cf-Access-Jwt-Assertion');
+    const token = request.headers.get('Cf-Access-Jwt-Assertion')
+      || (fromCookie && (request.headers.get('Cookie') || '').match(/(?:^|;\s*)CF_Authorization=([^;]+)/)?.[1]);
     if (!team || !aud || !token) return null;
     const [h, p, s, extra] = token.split('.');
     if (!s || extra !== undefined) return null;

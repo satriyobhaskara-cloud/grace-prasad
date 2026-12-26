@@ -3,8 +3,9 @@
 Guest numbers, the RSVP list, food needs, photos (Hide / Show) and birthday wishes, for the hosts only.
 
 ## Who can open it
-Sign-in is **Cloudflare Access**: press **Google**, or type your email and enter the code that arrives. Either way, only emails on the allow list get in.
-Add or remove a person: Cloudflare → Zero Trust → Access controls → Applications → **Grace 70 dashboard** → policy → Emails.
+admin.graceprasad.com opens on Grace's own sign-in page (`site/admin/login.html`, picture and styles in `site/assets/admin-*`). The sign-in itself is **Cloudflare Access**: press **Sign in with Google**, or *Use an emailed code instead*. Either way, only emails on the allow list get in.
+Two Access applications, both with the same policy: **Grace 70 dashboard** covers all of admin.graceprasad.com except the public paths `/` and `/assets/*` (Edit → Destinations → Manage public paths). **Grace 70 Google button** covers only `/enter/google`, offers only Google and goes straight there.
+Add or remove a person: Cloudflare → Zero Trust → Access controls → Applications → **Grace 70 dashboard** → policy → Emails (the other application shares the policy).
 To use the Google button, that person must also be a test user: Google Cloud → project `graceprasad-com` → Google Auth Platform → Audience → Test users. The emailed code works without this.
 The Google button is set up in Cloudflare → Zero Trust → Integrations → Identity providers → Google. Its client secret lives only there; if it is lost, add a new one in Google Auth Platform → Clients → **Cloudflare Access**.
 
@@ -18,7 +19,7 @@ The Google button is set up in Cloudflare → Zero Trust → Integrations → Id
 - "Up to N people" for food counts everyone in the families that ticked it, because the form asks per family.
 
 ## How it is protected
-1. Cloudflare Access stands in front of admin.graceprasad.com.
+1. Cloudflare Access stands in front of everything on admin.graceprasad.com except the sign-in page and its pictures.
 2. Our own code checks the signed Access token again on every address (`functions/_access.js`), so graceprasad.com/admin/, *.pages.dev and /api/admin/* give nothing away. If a setting is missing, everyone is refused.
 3. The code that talks to Google refuses again if no signed-in email was found.
 4. The Apps Script only answers admin calls that carry `ADMIN_TOKEN`.
