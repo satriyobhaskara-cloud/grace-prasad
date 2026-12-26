@@ -14,7 +14,7 @@
       const fresh = j.items.map(i => i.id).join() !== items.map(i => i.id).join();
       items = j.items;
       if (fresh) render();
-      status.textContent = items.length ? '' : 'No moments yet. Be the first to share one!';
+      status.textContent = items.length ? '' : 'No moments yet. Be the first to share one!'; status.classList.toggle('empty', !items.length);
     } catch {
       if (!items.length) status.textContent = 'Moments will appear here once guests start sharing.';
     }

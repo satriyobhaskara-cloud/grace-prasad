@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "12"  # bump to refresh cached CSS/JS
+V = "13"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -28,6 +28,7 @@ def head(title, desc="You are invited to celebrate the 70th birthday of Grace Pr
 <link rel="preload" href="/assets/fonts/sacramento.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v={V}">
 <script src="/assets/glitter.js?v={V}" defer></script>
+<script src="/assets/ui.js?v={V}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
