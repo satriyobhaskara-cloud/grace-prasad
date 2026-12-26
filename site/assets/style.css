@@ -344,3 +344,11 @@ main.page:not(.landing) > header.center::after{content:"";display:block;width:mi
 }
 @media (min-width:60rem) and (min-height:46rem){.menu .tiles{grid-template-columns:1fr 1fr}.menu .tile.feature{grid-column:1/-1}}
 @media (prefers-reduced-motion:no-preference){.cake{animation:cakeIn 1.1s cubic-bezier(.2,.7,.2,1) both}@keyframes cakeIn{from{opacity:0;transform:translateY(14px) scale(.97)}}}
+/* 2026-12-26d: illustrated scene at the top of each page, same style as the cake */
+.scene{display:block;width:min(100%,34rem);height:auto;margin:-.6rem auto .2rem;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+@media (min-width:60rem){.scene{width:min(100%,36rem)}}
+@media (max-height:700px) and (min-width:60rem){.scene{width:28rem}}
+@media (prefers-reduced-motion:no-preference){.scene{animation:cakeIn 1s cubic-bezier(.2,.7,.2,1) both}}
+@media (max-width:40rem){.scene{width:calc(100% + 2.5rem);max-width:none;margin:-.8rem -1.25rem .1rem}}
+.gold-sans{margin:.3rem 0 .2rem;font:600 clamp(3rem,13vw,4.4rem)/1 var(--sans);letter-spacing:.14em;margin-right:-.14em;
+  background:linear-gradient(100deg,#c4964a,#fbe7a8 45%,#d9a94e 75%,#fff0be);-webkit-background-clip:text;background-clip:text;color:transparent}

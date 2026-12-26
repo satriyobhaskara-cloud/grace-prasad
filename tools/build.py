@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "15"  # bump to refresh cached CSS/JS
+V = "16"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -126,7 +126,7 @@ def row(t_start, t_end, title, text, tag=""):
 
 pages["programme/index.html"] = head("Order of Proceedings") + f"""<main id="main" class="page">
 {top()}
-<header class="center"><p class="spaced">Order of Proceedings</p>
+<header class="center"><img class="scene" src="/assets/scenes/programme.svg?v={V}" alt="An open book with a golden cross of light and a marigold garland, between candles and balloons" width="600" height="360"><p class="spaced">Order of Proceedings</p>
 <h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Seventy Years of Grace</h1>
 <p class="lede">An evening of thanksgiving, family and celebration, in the way of our Christian Indonesian and Indian family.</p></header>
 <nav class="jump" aria-label="Parts of the evening"><a href="#p1">Welcome</a><a href="#p2">Service</a><a href="#p3">Family</a><a href="#p4">Dinner</a><a href="#p5">Party</a></nav>
@@ -208,7 +208,7 @@ pages["programme/index.html"] = head("Order of Proceedings") + f"""<main id="mai
 # ---------------- Details ----------------
 pages["details/index.html"] = head("Event Details") + f"""<main id="main" class="page">
 {top()}
-<header class="center"><p class="spaced">Event details</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Join us</h1></header>
+<header class="center"><img class="scene" src="/assets/scenes/details.svg?v={V}" alt="A golden map pin over a lit road, with roses, candles and balloons" width="600" height="360"><p class="spaced">Event details</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Join us</h1></header>
 <section class="card">
 <dl class="facts">
 <div><dt>When</dt><dd>Sunday, 7 February 2027<br>6pm (please arrive from 5.30pm)</dd></div>
@@ -234,7 +234,7 @@ pages["details/index.html"] = head("Event Details") + f"""<main id="main" class=
 # ---------------- RSVP ----------------
 pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 {top()}
-<header class="center"><p class="spaced">Kindly reply</p><h1 class="script gold" style="font-size:clamp(4rem,16vw,5.6rem);margin:.1rem 0;font-weight:400;line-height:1">RSVP</h1>
+<header class="center"><img class="scene" src="/assets/scenes/rsvp.svg?v={V}" alt="A rose envelope with a gold heart seal and an invitation card, between candles and balloons" width="600" height="360"><p class="spaced">Kindly reply</p><h1 class="gold-sans">RSVP</h1>
 <p class="lede">Please let us know if you can join us, so we can plan seating and food for everyone.</p>
 <p class="tally" data-stats hidden aria-live="polite"></p></header>
 <section class="card" id="rsvp-card">
@@ -285,7 +285,7 @@ pages["rsvp/index.html"] = head("RSVP") + f"""<main id="main" class="page">
 # ---------------- Share moments ----------------
 pages["share/index.html"] = head("Share Moments") + f"""<main id="main" class="page">
 {top()}
-<header class="center"><p class="spaced">Share moments</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Capture the Glitz</h1>
+<header class="center"><img class="scene" src="/assets/scenes/share.svg?v={V}" alt="A rose and gold camera with a flash of light, between candles and balloons" width="600" height="360"><p class="spaced">Share moments</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5rem);margin:.2rem 0;font-weight:400;line-height:1">Capture the Glitz</h1>
 <p class="lede">Upload your photos and videos from the night. They will appear on the Moments Wall for everyone to enjoy.</p></header>
 <section class="card">
 <div class="field"><label for="guest">Your name <span class="hint">(shown with your photos)</span></label><input id="guest" type="text" autocomplete="name" maxlength="80"></div>
@@ -308,7 +308,7 @@ pages["share/index.html"] = head("Share Moments") + f"""<main id="main" class="p
 # ---------------- Moments wall (also 70.graceprasad.com) ----------------
 pages["moments/index.html"] = head("Moments Wall", "Photos and videos from Grace Prasad's 70th birthday celebration.") + f"""<main id="main" class="page wide">
 {top()}
-<header class="center"><p class="spaced">70.graceprasad.com</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5.4rem);margin:.2rem 0;font-weight:400;line-height:1">Moments</h1>
+<header class="center"><img class="scene" src="/assets/scenes/moments.svg?v={V}" alt="Fairy lights with three hanging photos, roses and candles" width="600" height="360"><p class="spaced">70.graceprasad.com</p><h1 class="script gold" style="font-size:clamp(3.4rem,14vw,5.4rem);margin:.2rem 0;font-weight:400;line-height:1">Moments</h1>
 <p class="lede">Photos and videos shared by family and friends.</p>
 <p><a class="btn" href="/share/">Add yours</a> <button class="btn ghost" type="button" id="show">Slideshow</button></p></header>
 <p class="status" id="status" role="status" aria-live="polite">Loading moments…</p>
