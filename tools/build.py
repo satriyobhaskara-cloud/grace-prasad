@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "14"  # bump to refresh cached CSS/JS
+V = "15"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -93,10 +93,17 @@ if (location.hostname.startsWith('70.')) location.replace('/moments/');
 """
 
 # ---------------- Menu ----------------
-pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page">
+CAKE = (SITE / "assets/cake.svg").read_text(encoding="utf-8").replace(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760">',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" role="img" aria-label="A birthday cake with Grace 70 on top, on a candlelit table under a chandelier">', 1)
+
+pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page menu">
 {top("/", "Home")}
-{mark(small=True)}
-<div class="when info"><p class="info-date">Sunday, 7 February 2027<br>at 6pm</p><p class="info-place">731 Great South Road<br>Papatoetoe, Auckland</p></div>
+<div class="menu-grid">
+<figure class="cake">{CAKE}</figure>
+<div class="menu-side">
+<header class="menu-head"><p class="spaced">You are invited</p><h1>Celebrating Grace&rsquo;s <span>70th Birthday</span></h1></header>
+<div class="when info"><p class="info-date">Sunday, 7 February 2027 <span class="dot">&middot;</span> 6pm</p><p class="info-place">731 Great South Road, Papatoetoe, Auckland</p></div>
 <ul class="tiles">
 <li class="tile-li" style="display:contents"><a class="tile feature" href="/rsvp/">{ic(I_RSVP)}<span><strong>RSVP</strong><small>Let us know if you can come</small><small class="tally-sm" data-stats hidden></small></span></a></li>
 <li style="display:contents"><a class="tile" href="/programme/">{ic(I_BOOK)}<span><strong>Order of Proceedings</strong><small>Thanksgiving, family traditions, dinner &amp; dancing</small></span></a></li>
@@ -104,6 +111,8 @@ pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page">
 <li style="display:contents"><a class="tile" href="/share/">{ic(I_CAM)}<span><strong>Share Moments</strong><small>Upload your photos &amp; videos</small></span></a></li>
 <li style="display:contents"><a class="tile" href="/moments/">{ic(I_STAR)}<span><strong>Moments Wall</strong><small>See everyone's photos</small></span></a></li>
 </ul>
+</div>
+</div>
 </main>
 <script src="/assets/stats.js?v={V}" defer></script>
 """ + FOOT
