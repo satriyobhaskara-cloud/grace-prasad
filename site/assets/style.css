@@ -324,7 +324,7 @@ main.page:not(.landing) > header.center::after{content:"";display:block;width:mi
 .menu-grid{display:grid;gap:.4rem;align-items:center}
 .cake{margin:0 auto;width:min(100%,30rem,50svh);position:relative}
 .cake svg{display:block;width:100%;height:auto;-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent)}
-.cake .grace{font-family:var(--script)}
+.cake .grace{font-family:var(--sans)}
 .menu-head{text-align:center;margin-top:-.4rem}
 .menu-head .spaced{margin:0 0 .35rem}
 .menu-head h1{margin:0;font:400 clamp(1.5rem,5.6vw,2.1rem)/1.15 var(--serif);color:#fff;letter-spacing:.01em}

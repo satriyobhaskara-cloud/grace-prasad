@@ -95,7 +95,7 @@ if (location.hostname.startsWith('70.')) location.replace('/moments/');
 # ---------------- Menu ----------------
 CAKE = (SITE / "assets/cake.svg").read_text(encoding="utf-8").replace(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760">',
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" role="img" aria-label="A birthday cake with Grace 70 on top, on a candlelit table under a chandelier">', 1)
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 760" role="img" aria-label="A birthday cake with GRACE above a golden 70 on top, on a candlelit table under a chandelier">', 1)
 
 pages["event/index.html"] = head("Menu") + f"""<main id="main" class="page menu">
 {top("/", "Home")}
