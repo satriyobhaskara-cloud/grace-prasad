@@ -4,7 +4,7 @@ Edit the page bodies here, then run:  python3 tools/build.py"""
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-V = "13"  # bump to refresh cached CSS/JS
+V = "14"  # bump to refresh cached CSS/JS
 
 def head(title, desc="You are invited to celebrate the 70th birthday of Grace Prasad. Sunday 7 February 2027, 6pm, Papatoetoe, Auckland."):
     full = f"{title} · Grace Prasad 70" if title else "Celebrating the 70th Birthday of Grace Prasad"
@@ -63,10 +63,10 @@ pages = {}
 # ---------------- Landing ----------------
 pages["index.html"] = head("") + f"""<main id="main" class="page landing">
 {mark()}
-<p class="invite">The Prasad Family invite you<br>to celebrate with us</p>
+<p class="invite">The Prasad Family invite you</p>
 <a class="btn enter" href="/event/">Enter {ARROW_R}</a>
 <div class="info">
-<p class="info-date">Sunday, 7 February 2027<br>at 6pm</p>
+<p class="info-date"><span>Sunday, 7 February 2027</span> <span class="dot">·</span> <span>6pm</span></p>
 <p class="info-place">731 Great South Road<br>Papatoetoe, Auckland</p>
 </div>
 <ol class="countdown" id="countdown" aria-label="Time until the party" hidden>
