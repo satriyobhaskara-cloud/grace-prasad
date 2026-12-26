@@ -7,9 +7,11 @@ Sign-in is **Cloudflare Access**: type your email, get a code by email, enter it
 Add or remove a person: Cloudflare → Zero Trust → Access controls → Applications → **Grace 70 dashboard** → policy → Emails.
 
 ## Using it
-- **Overview**: people coming (each gold dot is one person, out of 150), replies, days to go, food needs, latest replies.
-- **Guests**: search, filter, tap a name for phone / email / message. *Download list* gives a spreadsheet file, *Print* prints the list. To correct or delete a reply, use *Open the Sheet*.
-- **Photos**: *Hide* moves the file to the Drive "Hidden" folder and closes its public link; it leaves the Moments Wall within about a minute. *Show* reverses it. Nothing is deleted.
+- **Overview**: people coming, and a room of tables where each dot is one person (out of 150). Touch a dot to see whose seat it is. *Worth a look* lists new replies, possible doubles and groups without names. *Copy for the caterer* copies the food needs as text. *Copy the RSVP link* copies the invitation link.
+- **Guests**: search, filter and sort; tap a name to call, text, email or read the message. *Download list* gives a spreadsheet file, *Print* prints the list. To correct or delete a reply, use *Open the Sheet*.
+- **Photos**: *Hide* moves the file to the Drive "Hidden" folder and closes its public link; it leaves the Moments Wall within about a minute. *Show* reverses it. Nothing is deleted. Open a photo to go through them one by one.
+- **Wishes**: the birthday messages. *Show full screen* plays them one at a time, for reading aloud or a big screen.
+- **New** marks replies that came in since the dashboard was last opened on that phone or computer.
 - **Possible doubles** appears under Guests when two replies share a phone or email.
 - "Up to N people" for food counts everyone in the families that ticked it, because the form asks per family.
 

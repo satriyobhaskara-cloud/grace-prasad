@@ -8,8 +8,8 @@
 <title>Grace 70 – guest dashboard</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/admin/admin.css?v=1">
-<script src="/admin/admin.js?v=1" defer></script>
+<link rel="stylesheet" href="/admin/admin.css?v=2">
+<script src="/admin/admin.js?v=2" defer></script>
 </head>
 <body>
 <header class="top">
@@ -27,30 +27,37 @@
   <p class="notice" id="notice" role="status" hidden></p>
 
   <section id="s-overview" aria-label="Overview">
-    <div class="room">
-      <div class="room-text">
-        <h1><b id="people">–</b> <span id="people-label">people are coming</span></h1>
-        <p id="room-note"></p>
-        <dl class="facts">
-          <div><dt>Replies</dt><dd id="f-replies">–</dd></div>
-          <div><dt>Said yes</dt><dd id="f-yes">–</dd></div>
-          <div><dt>Said no</dt><dd id="f-no">–</dd></div>
-          <div><dt>Days to go</dt><dd id="f-days">–</dd></div>
-        </dl>
+    <div class="hero">
+      <div class="mark">
+        <img src="/assets/brush.svg" alt="" aria-hidden="true">
+        <h1><b id="people">–</b><span id="people-label">people are coming</span></h1>
       </div>
-      <div class="tables" id="tables" role="img" aria-label=""></div>
+      <div class="room">
+        <p class="seat-note" id="seat-note"></p>
+        <div class="tables" id="tables" role="img" aria-label=""></div>
+      </div>
+    </div>
+    <dl class="facts">
+      <div><dt>days to go</dt><dd id="f-days">–</dd></div>
+      <div><dt>replies</dt><dd id="f-replies">–</dd></div>
+      <div><dt>said yes</dt><dd id="f-yes">–</dd></div>
+      <div><dt>said no</dt><dd id="f-no">–</dd></div>
+      <div class="invite"><button type="button" class="gold" id="copy-link">Copy the RSVP link</button></div>
+    </dl>
+    <div class="todo" id="todo" hidden>
+      <h2>Worth a look</h2>
+      <ul id="todo-list"></ul>
     </div>
     <div class="cols">
       <div>
-        <h2>Food for the kitchen</h2>
+        <div class="head"><h2>Food for the kitchen</h2><button type="button" class="link" id="copy-food">Copy for the caterer</button></div>
         <ul class="food" id="food"></ul>
         <h3>Allergies and other needs</h3>
         <ul class="plain" id="allergies"></ul>
       </div>
       <div>
-        <h2>Latest replies</h2>
+        <div class="head"><h2>Latest replies</h2><a href="#guests">See all guests</a></div>
         <ul class="plain" id="latest"></ul>
-        <a class="more" href="#guests">See all guests</a>
       </div>
     </div>
   </section>
@@ -64,7 +71,10 @@
       <input type="search" id="q" placeholder="Search a name, phone or email" aria-label="Search guests">
       <div class="chips" id="chips" role="group" aria-label="Show"></div>
     </div>
-    <p class="count" id="shown" aria-live="polite"></p>
+    <div class="listbar">
+      <p class="count" id="shown" aria-live="polite"></p>
+      <label>Sort by <select id="sort"><option value="new">Newest</option><option value="name">Name</option><option value="size">Biggest group</option></select></label>
+    </div>
     <ul class="guests" id="list"></ul>
   </section>
 
@@ -79,12 +89,20 @@
   </section>
 
   <section id="s-wishes" aria-label="Wishes" hidden>
-    <div class="bar"><h1>Wishes for Grace</h1></div>
+    <div class="bar"><h1>Wishes for Grace</h1><button type="button" class="gold" id="read" hidden>Show full screen</button></div>
     <div class="wishes" id="wall"></div>
   </section>
 </main>
 
 <div class="toast" id="toast" role="status" hidden><span></span><button type="button">Undo</button></div>
-<dialog id="viewer" aria-label="Photo"><div id="stage"></div><button type="button" id="close" aria-label="Close">Close</button></dialog>
+<dialog id="viewer" aria-label="Photo">
+  <div id="stage"></div>
+  <p id="view-cap"></p>
+  <div class="controls"><button type="button" id="v-prev">Back</button><button type="button" id="v-hide">Hide</button><button type="button" id="v-next">Next</button><button type="button" id="close">Close</button></div>
+</dialog>
+<dialog id="reader" aria-label="Wishes, full screen">
+  <figure id="wish"></figure>
+  <div class="controls"><button type="button" id="r-prev">Back</button><button type="button" id="r-play">Pause</button><button type="button" id="r-next">Next</button><button type="button" id="r-close">Close</button></div>
+</dialog>
 <noscript>This dashboard needs JavaScript.</noscript>
 </body></html>
