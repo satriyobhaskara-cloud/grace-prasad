@@ -3,8 +3,10 @@
 Guest numbers, the RSVP list, food needs, photos (Hide / Show) and birthday wishes, for the hosts only.
 
 ## Who can open it
-Sign-in is **Cloudflare Access**: type your email, get a code by email, enter it. Only emails on the allow list get a code that works.
+Sign-in is **Cloudflare Access**: press **Google**, or type your email and enter the code that arrives. Either way, only emails on the allow list get in.
 Add or remove a person: Cloudflare → Zero Trust → Access controls → Applications → **Grace 70 dashboard** → policy → Emails.
+To use the Google button, that person must also be a test user: Google Cloud → project `graceprasad-com` → Google Auth Platform → Audience → Test users. The emailed code works without this.
+The Google button is set up in Cloudflare → Zero Trust → Integrations → Identity providers → Google. Its client secret lives only there; if it is lost, add a new one in Google Auth Platform → Clients → **Cloudflare Access**.
 
 ## Using it
 - **Overview**: people coming, and a room of tables where each dot is one person (out of 150). Touch a dot to see whose seat it is. *Worth a look* lists new replies, possible doubles and groups without names. *Copy for the caterer* copies the food needs as text. *Copy the RSVP link* copies the invitation link.
