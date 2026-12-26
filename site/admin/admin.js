@@ -6,6 +6,13 @@
   const $ = id => document.getElementById(id);
   let rsvps = [], moments = [], filter = 'all', pfilter = 'all', seated = 0, loaded = false;
 
+  // "New" means: arrived since the last time the dashboard was opened on this device.
+  let lastVisit = 0;
+  try {
+    lastVisit = Number(sessionStorage.lastVisit ?? localStorage.lastVisit) || 0;
+    sessionStorage.lastVisit = lastVisit;
+  } catch { /* private window: nothing is marked new */ }
+
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
     n.append(...kids.filter(k => k != null && k !== ''));
@@ -17,6 +24,8 @@
   const day = t => t ? new Date(t).toLocaleDateString('en-NZ', { day: 'numeric', month: 'short', timeZone: 'Pacific/Auckland' }) : '';
   const diets = r => r.diet.split(',').map(s => s.trim()).filter(Boolean);
   const needsFood = r => r.attending === 'Yes' && (r.diet || r.allergies);
+  const isNew = r => lastVisit > 0 && r.t > lastVisit;
+  const noNames = r => heads(r) > 1 && !r.guests;
   const digits = s => s.replace(/\D/g, '').replace(/^(00)?64/, '0');
 
   /* ---------- data ---------- */
@@ -38,7 +47,8 @@
       rsvps = j.rsvps.sort((a, b) => b.t - a.t);
       moments = j.moments;
       $('me').textContent = j.me; $('sheet').href = j.sheet; $('folder').href = j.folder;
-      markDuplicates(); notice(''); loaded = true;
+      markDuplicates(); notice(''); loaded = true; document.body.classList.add('ready');
+      try { localStorage.lastVisit = Date.now(); } catch { /* as above */ }
       drawOverview(); drawGuests(); drawPhotos(); drawWishes();
     } catch {
       notice(loaded ? 'The latest numbers did not load. What you see may be a few minutes old.' : 'The guest list did not load.', true);
@@ -63,14 +73,12 @@
     const yes = rsvps.filter(r => r.attending === 'Yes'), people = sum(yes);
     $('people').textContent = people;
     $('people-label').textContent = people === 1 ? 'person is coming' : 'people are coming';
-    $('room-note').textContent = people > SEATS
-      ? `That is ${people - SEATS} more than the ${SEATS} you planned for.`
-      : `Room for ${SEATS - people} more of the ${SEATS} you planned for. Each gold dot is one person.`;
     $('f-replies').textContent = rsvps.length;
     $('f-yes').textContent = yes.length;
     $('f-no').textContent = rsvps.filter(r => r.attending === 'No').length;
     $('f-days').textContent = Math.max(0, Math.ceil((PARTY - Date.now()) / 864e5));
-    drawTables(people);
+    drawTables(yes);
+    drawTodo(yes);
 
     const max = Math.max(1, ...DIETS.map(d => sum(yes.filter(r => diets(r).includes(d)))));
     $('food').replaceChildren(...DIETS.map(d => {
@@ -81,35 +89,93 @@
     const al = yes.filter(r => r.allergies);
     $('allergies').replaceChildren(...(al.length ? al.map(r => el('li', {}, r.allergies, el('span', { textContent: r.name })))
       : [el('li', { className: 'empty', textContent: 'Nobody has mentioned any yet.' })]));
-    $('latest').replaceChildren(...(rsvps.length ? rsvps.slice(0, 6).map(r => el('li', {}, r.name,
+    $('latest').replaceChildren(...(rsvps.length ? rsvps.slice(0, 6).map(r => el('li', {}, el('b', {}, r.name, isNew(r) ? el('em', { textContent: 'New' }) : null),
       el('span', { textContent: `${heads(r) ? plural(heads(r), 'person', 'people') : 'Not coming'}, ${day(r.t)}` })))
       : [el('li', { className: 'empty', textContent: 'Replies appear here as soon as guests RSVP.' })]));
   }
 
-  function drawTables(people) {
+  // Ten seats to a table. Families sit together in the order they replied, in alternating colours.
+  let seats = [], pinned = null;
+  function drawTables(yes) {
     const NS = 'http://www.w3.org/2000/svg', box = $('tables');
     const circle = (cx, cy, r, cls) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', r); c.setAttribute('class', cls); return c; };
-    if (!box.children.length) for (let t = 0; t < SEATS / 10; t++) {
+    const families = [...yes].reverse();
+    seats = families.flatMap((r, f) => Array(heads(r)).fill([r, f % 3]));
+    const tables = Math.ceil(Math.max(SEATS, seats.length) / 10);
+    while (box.children.length > tables) box.lastChild.remove();
+    while (box.children.length < tables) {
       const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 100 100');
-      s.append(circle(50, 50, 27, 'top-t'));
-      for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * Math.PI - Math.PI / 2; s.append(circle(50 + 41 * Math.cos(a), 50 + 41 * Math.sin(a), 7, 'seat')); }
+      s.append(circle(50, 50, 25, 'top-t'));
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * 2 * Math.PI - Math.PI / 2; s.append(circle(50 + 40 * Math.cos(a), 50 + 40 * Math.sin(a), 8.5, 'seat')); }
       box.append(s);
     }
     box.querySelectorAll('.seat').forEach((s, i) => {
-      const on = i < people, fresh = on && i >= seated;
-      s.setAttribute('class', 'seat' + (on ? ' on' : '') + (fresh ? ' new' : ''));
+      const seat = seats[i], fresh = seat && i >= seated;
+      s.dataset.i = i;
+      s.setAttribute('class', 'seat' + (seat ? ' on c' + seat[1] : '') + (fresh ? ' new' : ''));
       s.style.animationDelay = fresh ? Math.min(900, (i - seated) * 12) + 'ms' : '';
     });
-    seated = people;
-    box.setAttribute('aria-label', `${Math.min(people, SEATS)} of ${SEATS} seats taken`);
+    seated = seats.length;
+    if (pinned && !yes.includes(pinned)) pinned = null;
+    box.setAttribute('aria-label', `${seats.length} people coming, out of ${SEATS} planned`);
+    showSeat(pinned);
+  }
+  function showSeat(r) {
+    const left = SEATS - seats.length;
+    $('tables').classList.toggle('asking', !!r);
+    $('tables').querySelectorAll('.seat').forEach((s, i) => s.classList.toggle('lit', !!r && seats[i]?.[0] === r));
+    $('seat-note').replaceChildren(...(r
+      ? [el('b', { textContent: r.name }), ` ${plural(heads(r), 'seat')} `, el('button', { type: 'button', className: 'link', textContent: 'See reply', onclick: () => openGuest(r) })]
+      : [left >= 0 ? `${left} of ${SEATS} seats still free. ` : `${-left} more than the ${SEATS} you planned for. `, seats.length ? el('span', { textContent: 'Touch a dot to see whose seat it is.' }) : '']));
+  }
+  const seatOf = e => seats[e.target.closest?.('.seat')?.dataset.i]?.[0] || null;
+  $('tables').addEventListener('pointerover', e => { if (e.pointerType === 'mouse' && !pinned) showSeat(seatOf(e)); });
+  $('tables').addEventListener('pointerleave', () => { if (!pinned) showSeat(null); });
+  $('tables').addEventListener('click', e => { const r = seatOf(e); pinned = r === pinned ? null : r; showSeat(pinned); });
+
+  function openGuest(r) {
+    filter = 'all'; $('q').value = ''; location.hash = '#guests';
+    drawGuests();
+    setTimeout(() => {
+      const d = [...document.querySelectorAll('#list details')].find(x => x.dataset.k === r.t + r.name);
+      if (!d) return;
+      d.open = true; d.scrollIntoView({ block: 'center' }); d.firstChild.focus({ preventScroll: true });
+    }, 50);
   }
 
+  // Short list of things a host may want to act on. Hidden when there is nothing.
+  function drawTodo(yes) {
+    const go = (text, action, k) => el('li', {}, el('span', { textContent: text }),
+      el('button', { type: 'button', className: 'link', textContent: action, onclick: () => { filter = k; $('q').value = ''; drawGuests(); location.hash = '#guests'; } }));
+    const fresh = rsvps.filter(isNew), dupes = rsvps.filter(r => r.dupe), names = yes.filter(noNames), items = [];
+    if (fresh.length) items.push(go(`${plural(fresh.length, 'new reply', 'new replies')} since your last visit`, 'Read', 'fresh'));
+    if (dupes.length) items.push(go(`${dupes.length} replies share a phone or email, so someone may be counted twice`, 'Compare', 'dupe'));
+    if (names.length) items.push(go(`${plural(names.length, 'group has', 'groups have')} not said who is coming with them`, 'See who', 'names'));
+    $('todo').hidden = !items.length;
+    $('todo-list').replaceChildren(...items);
+  }
+
+  async function copy(text, done) {
+    try { await navigator.clipboard.writeText(text); toast(done); }
+    catch { toast('Copying did not work in this browser.'); }
+  }
+  $('copy-link').onclick = () => copy('https://graceprasad.com/rsvp/', 'RSVP link copied. Paste it into a message.');
+  $('copy-food').onclick = () => {
+    if (!loaded) return;
+    const yes = rsvps.filter(r => r.attending === 'Yes'), al = yes.filter(r => r.allergies);
+    copy(["Grace's 70th birthday, Sunday 7 February 2027, 6pm", `${sum(yes)} people so far`, '',
+      ...DIETS.map(d => [d, yes.filter(r => diets(r).includes(d))]).filter(([, l]) => l.length).map(([d, l]) => `${d}: up to ${sum(l)} (${plural(l.length, 'group')})`),
+      ...(al.length ? ['', 'Allergies and other needs:', ...al.map(r => `- ${r.allergies} (${r.name})`)] : [])].join('\n'), 'Food list copied. Paste it into a message.');
+  };
+
   /* ---------- guests ---------- */
-  const FILTERS = { all: ['Everyone', () => true], yes: ['Coming', r => r.attending === 'Yes'], no: ['Not coming', r => r.attending === 'No'], food: ['Food needs', needsFood], dupe: ['Possible doubles', r => r.dupe] };
+  const FILTERS = { all: ['Everyone', () => true], yes: ['Coming', r => r.attending === 'Yes'], no: ['Not coming', r => r.attending === 'No'], food: ['Food needs', needsFood], fresh: ['New', isNew], names: ['No names yet', noNames], dupe: ['Possible doubles', r => r.dupe] };
+  const ONLY_IF_ANY = ['fresh', 'names', 'dupe'];
+  const SORTS = { new: (a, b) => b.t - a.t, name: (a, b) => a.name.localeCompare(b.name), size: (a, b) => heads(b) - heads(a) || b.t - a.t };
 
   function chips(box, defs, list, current, pick) {
     const focused = box.contains(document.activeElement) ? document.activeElement.dataset.k : null;
-    box.replaceChildren(...Object.entries(defs).filter(([k, [, f]]) => k !== 'dupe' || list.some(f)).map(([k, [label, f]]) => {
+    box.replaceChildren(...Object.entries(defs).filter(([k, [, f]]) => !ONLY_IF_ANY.includes(k) || list.some(f)).map(([k, [label, f]]) => {
       const b = el('button', { type: 'button', textContent: `${label} ${list.filter(f).length}`, onclick: () => pick(k) });
       b.dataset.k = k; b.setAttribute('aria-pressed', k === current);
       return b;
@@ -121,11 +187,11 @@
     const q = $('q').value.trim().toLowerCase(), qd = digits(q);
     return rsvps.filter(FILTERS[filter][1]).filter(r => !q
       || [r.name, r.guests, r.email, r.phone, r.allergies].join(' ').toLowerCase().includes(q)
-      || (qd.length > 3 && digits(r.phone).includes(qd)));
+      || (qd.length > 3 && digits(r.phone).includes(qd))).sort(SORTS[$('sort').value]);
   }
 
   function drawGuests() {
-    if (filter === 'dupe' && !rsvps.some(r => r.dupe)) filter = 'all';
+    if (ONLY_IF_ANY.includes(filter) && !rsvps.some(FILTERS[filter][1])) filter = 'all';
     chips($('chips'), FILTERS, rsvps, filter, k => { filter = k; drawGuests(); });
     const list = matching(), open = new Set([...document.querySelectorAll('#list details[open]')].map(d => d.dataset.k));
     $('shown').textContent = list.length ? `${plural(list.length, 'reply', 'replies')}, ${plural(sum(list), 'person', 'people')} coming`
@@ -136,10 +202,11 @@
       const row = (label, value) => value ? el('div', {}, el('dt', { textContent: label }), el('dd', { textContent: value })) : null;
       const contact = el('div', { className: 'contact' },
         r.phone ? el('a', { href: 'tel:' + r.phone.replace(/[^\d+]/g, ''), textContent: 'Call ' + r.phone }) : null,
+        r.phone ? el('a', { href: 'sms:' + r.phone.replace(/[^\d+]/g, ''), textContent: 'Text' }) : null,
         r.email ? el('a', { href: 'mailto:' + encodeURIComponent(r.email).replace('%40', '@'), textContent: 'Email ' + r.email }) : null);
       const d = el('details', { open: open.has(key) },
         el('summary', {}, el('span', { className: 'num', textContent: yes ? heads(r) : 'No' }),
-          el('span', { className: 'who' }, el('b', { textContent: r.name }),
+          el('span', { className: 'who' }, el('b', {}, r.name, isNew(r) ? el('em', { textContent: 'New' }) : null),
             food ? el('small', { className: 'food-tag', textContent: food }) : yes ? null : el('small', { textContent: 'Not coming' })),
           el('span', { className: 'when', textContent: day(r.t) })),
         el('dl', { className: 'detail' }, contact, row('Who is coming', yes && r.guests), row('Food needs', food), row('Message for Grace', r.message),
@@ -206,29 +273,79 @@
     }
   }
 
+  // Full-screen viewer: moves through the photos in the current filter, and can hide or show from there.
+  let current = null;
+  const shownPhotos = () => moments.filter(PFILTERS[pfilter][1]);
   function view(m) {
-    if (m.video && !m.hidden) $('stage').replaceChildren(el('iframe', { src: `https://drive.google.com/file/d/${encodeURIComponent(m.id)}/preview`, allow: 'fullscreen', title: 'Video' }));
-    else $('stage').replaceChildren(el('img', { src: src(m, 1600), alt: m.guest ? 'Photo from ' + m.guest : 'Photo from a guest', referrerPolicy: 'no-referrer' }));
-    $('viewer').showModal();
+    m = moments.find(x => x.id === m.id) || m;
+    current = m;
+    const key = m.id + m.hidden;
+    if ($('stage').dataset.k !== key) {
+      $('stage').dataset.k = key;
+      $('stage').replaceChildren(m.video && !m.hidden ? el('iframe', { src: `https://drive.google.com/file/d/${encodeURIComponent(m.id)}/preview`, allow: 'fullscreen', title: 'Video' })
+        : el('img', { className: m.hidden ? 'small' : '', src: src(m, 1600), alt: m.guest ? 'Photo from ' + m.guest : 'Photo from a guest', referrerPolicy: 'no-referrer' }));
+    }
+    $('view-cap').textContent = `${m.guest || 'A guest'}, ${day(m.t)}${m.hidden ? '. Hidden from the wall.' : ''}`;
+    $('v-hide').textContent = m.hidden ? 'Show' : 'Hide';
+    $('v-prev').disabled = $('v-next').disabled = moments.length < 2;
+    if (!$('viewer').open) $('viewer').showModal();
   }
+  function step(n) {
+    let list = shownPhotos(), i = list.findIndex(x => x.id === current.id);
+    if (i < 0) { list = moments; i = list.findIndex(x => x.id === current.id); } // it just left this filter
+    if (list.length) view(list[(i + n + list.length) % list.length]);
+  }
+  $('v-prev').onclick = () => step(-1);
+  $('v-next').onclick = () => step(1);
+  $('v-hide').onclick = async () => { const m = current; await setHidden(m, !m.hidden); if ($('viewer').open && current.id === m.id) view(m); };
   $('close').onclick = () => $('viewer').close();
   $('viewer').onclick = e => { if (e.target.id === 'stage') $('viewer').close(); };
-  $('viewer').onclose = () => $('stage').replaceChildren();
+  $('viewer').onclose = () => { $('stage').replaceChildren(); delete $('stage').dataset.k; };
+  function keysAndSwipes(dialog, move) {
+    let x = null;
+    dialog.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1); });
+    dialog.addEventListener('touchstart', e => { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    dialog.addEventListener('touchend', e => { if (x === null) return; const d = e.changedTouches[0].clientX - x; if (Math.abs(d) > 60) move(d < 0 ? 1 : -1); });
+  }
+  keysAndSwipes($('viewer'), step);
 
   let hideToast;
   function toast(text, undo) {
-    const t = $('toast'), b = t.querySelector('button');
+    const t = $('toast'), top = document.querySelector('dialog[open]') || document.body, b = t.querySelector('button');
+    if (t.parentNode !== top) top.append(t); // stay visible above an open photo
     t.querySelector('span').textContent = text;
     b.hidden = !undo; b.onclick = undo || null; t.hidden = false;
     clearTimeout(hideToast); hideToast = setTimeout(() => { t.hidden = true; }, undo ? 8000 : 5000);
   }
 
   /* ---------- wishes ---------- */
+  let wishes = [], at = 0, playing = true, turn;
   function drawWishes() {
-    const list = rsvps.filter(r => r.message);
+    const list = wishes = rsvps.filter(r => r.message);
+    $('read').hidden = !list.length;
     $('wall').replaceChildren(...(list.length ? list.map(r => el('figure', {}, el('blockquote', { textContent: r.message }), el('figcaption', { textContent: r.name })))
       : [el('p', { className: 'empty', textContent: 'Birthday messages from the RSVP form appear here.' })]));
   }
+
+  // One wish at a time, for reading aloud or a big screen. Longer wishes stay up longer.
+  function showWish(n) {
+    clearTimeout(turn);
+    if (!wishes.length) return $('reader').close();
+    at = (n + wishes.length) % wishes.length;
+    const r = wishes[at], q = el('blockquote', { textContent: r.message });
+    q.className = r.message.length > 420 ? 'long' : r.message.length > 160 ? 'mid' : '';
+    $('wish').replaceChildren(q, el('figcaption', { textContent: r.name }));
+    $('wish').scrollTop = 0;
+    $('r-play').textContent = playing ? 'Pause' : 'Play';
+    if (playing && wishes.length > 1) turn = setTimeout(() => showWish(at + 1), Math.min(40000, 6000 + r.message.length * 65));
+  }
+  $('read').onclick = () => { playing = true; $('reader').showModal(); showWish(0); $('reader').requestFullscreen?.().catch(() => {}); };
+  $('r-prev').onclick = () => showWish(at - 1);
+  $('r-next').onclick = () => showWish(at + 1);
+  $('r-play').onclick = () => { playing = !playing; showWish(at); };
+  $('r-close').onclick = () => $('reader').close();
+  $('reader').onclose = () => { clearTimeout(turn); if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+  keysAndSwipes($('reader'), n => showWish(at + n));
 
   /* ---------- sections ---------- */
   function go() {
@@ -239,6 +356,7 @@
   }
   addEventListener('hashchange', go);
   $('q').oninput = drawGuests;
+  $('sort').onchange = drawGuests;
   $('csv').onclick = download;
   $('print').onclick = () => { document.querySelectorAll('#list details').forEach(d => { d.open = true; }); print(); };
 
