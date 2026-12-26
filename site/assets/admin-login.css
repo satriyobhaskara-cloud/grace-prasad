@@ -19,9 +19,9 @@ main{flex:1;display:grid;align-items:center;width:100%;max-width:90rem;margin:0 
 h1{font-size:clamp(2.9rem,13vw,4rem);line-height:1.02;font-weight:700;letter-spacing:-.025em}
 h1 span{display:block;color:transparent;background:linear-gradient(100deg,#e3bf72,var(--gold-hi) 45%,#e3bf72);-webkit-background-clip:text;background-clip:text;padding-bottom:.1em}
 .lead{color:var(--soft);max-width:27rem;margin-top:.6rem;text-wrap:balance}
-.google{display:flex;align-items:center;justify-content:center;gap:.8rem;width:min(100%,22rem);min-height:3.6rem;margin-top:1.6rem;border-radius:99px;background:#fff;color:#1f1f1f;font-weight:500;text-decoration:none;box-shadow:0 0 0 1px #fbe7a866,0 14px 44px #e3bf7238;transition:box-shadow .2s}
-.google:hover{box-shadow:0 0 0 3px #e3bf72,0 14px 50px #e3bf7255}
-.google svg{width:1.4rem;height:1.4rem}
+.google{display:flex;align-items:center;justify-content:center;gap:.8rem;width:min(100%,22rem);min-height:3.6rem;margin-top:1.6rem;border-radius:99px;background:#ffffff0d;border:1px solid #ffffff80;color:#fff;font-weight:500;text-decoration:none;transition:background .2s,border-color .2s}
+.google:hover{background:#ffffff1f;border-color:#fff}
+.google svg{width:1.4rem;height:1.4rem;fill:currentColor}
 .other{width:min(100%,22rem);text-align:center;margin-top:.5rem}
 .other a{display:inline-block;padding:.55rem 0}
 .note{color:var(--soft);font-size:1rem;margin-top:.8rem}
